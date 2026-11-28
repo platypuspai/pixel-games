@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta name="google-site-verification" content="vFyjfpaZyQDaelgYFm_fUoEzAsOiA_SvKDvWOMbUTl0" />
-    <meta name="description" content="Speel de leukste gratis pixel games direct in je browser op Plixo-Arcade. Ontdek onze retro arcade en pixel art spellen!" />
+    <meta id="meta-description" name="description" content="Play the best free pixel games directly in your browser on Plixo-Arcade. Discover our retro arcade and pixel art games!" />
     <link rel="icon" type="image/png" href="favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -227,10 +227,32 @@
         .navbar {
             display: flex;
             justify-content: center;
+            flex-wrap: wrap;
             gap: 20px;
-            margin: 30px auto 0;
+            margin: 46px auto 0;
             position: relative;
             z-index: 10;
+        }
+        .navbar .nav-btn {
+            position: relative !important;
+            overflow: visible !important;
+        }
+        .nav-mini-tree-badge {
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% - 3px);
+            transform: translateX(-50%);
+            width: 44px;
+            height: 46px;
+            pointer-events: none;
+            z-index: 25;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.88));
+            transform-origin: bottom center;
+            animation: miniTreeSway 3.4s ease-in-out infinite;
+        }
+        @keyframes miniTreeSway {
+            0%, 100% { transform: translateX(-50%) rotate(-1.5deg); }
+            50% { transform: translateX(-50%) rotate(1.5deg); }
         }
         .nav-btn { padding: 10px 20px; 
             font-family: 'Press Start 2P', monospace;
@@ -536,13 +558,51 @@
             color: var(--accent-green);
         }
 
+        #seed-btn-trigger {
+            position: relative;
+            overflow: visible;
+        }
+
+        #seed-notify-badge {
+            display: none;
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background: #ff2244;
+            color: #ffffff;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.48rem;
+            line-height: 18px;
+            text-align: center;
+            border: 2px solid #0a0a0f;
+            box-shadow: 0 0 10px rgba(255, 34, 68, 0.85);
+            z-index: 25;
+            pointer-events: none;
+            animation: seedBadgePulse 1.4s ease-in-out infinite;
+        }
+
+        #seed-notify-badge.visible {
+            display: inline-block;
+        }
+
+        @keyframes seedBadgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.16); }
+        }
+
         #seed-dropdown {
             display: none;
             position: absolute;
             top: 44px;
             right: -60px;
-            width: 345px;
+            width: 365px;
             max-width: calc(100vw - 32px);
+            max-height: calc(100vh - 76px);
+            overflow-y: auto;
             background: rgba(12, 12, 20, 0.97);
             border: 1px solid var(--border);
             border-top: 3px solid var(--accent-green);
@@ -552,6 +612,166 @@
             backdrop-filter: blur(8px);
             z-index: 1005;
             cursor: default;
+        }
+
+        .seed-species-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.72rem;
+            color: var(--accent-yellow);
+            background: rgba(255, 221, 0, 0.08);
+            border: 1px solid rgba(255, 221, 0, 0.3);
+            padding: 3px 8px;
+            margin-bottom: 8px;
+        }
+
+        .seed-expansion-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 12px 0;
+        }
+
+        .seed-complete-banner {
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid rgba(0, 255, 136, 0.42);
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .seed-complete-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.5rem;
+            color: var(--accent-green);
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .seed-complete-sub {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin: 0 0 10px 0;
+        }
+
+        #start-new-tree-btn {
+            width: 100%;
+            padding: 9px 10px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.47rem;
+            letter-spacing: 0.04em;
+            background: linear-gradient(90deg, #ffdd00, #ff9100);
+            color: #140d00;
+            border: none;
+            cursor: pointer;
+            line-height: 1.5;
+            transition: filter 0.15s, transform 0.1s;
+        }
+
+        #start-new-tree-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        #start-new-tree-btn:active {
+            transform: scale(0.98);
+        }
+
+        .seed-collection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.45rem;
+            color: var(--accent-cyan);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .seed-slots-overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        .seed-slot-chip {
+            font-size: 0.66rem;
+            padding: 4px 5px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .seed-slot-chip.filled {
+            border-color: rgba(0, 255, 136, 0.45);
+            color: var(--accent-green);
+            background: rgba(0, 255, 136, 0.07);
+        }
+
+        .seed-collection-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .seed-tree-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 7px 8px;
+        }
+
+        .seed-tree-thumb {
+            width: 42px;
+            height: 46px;
+            background: rgba(5, 8, 14, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            flex-shrink: 0;
+        }
+
+        .seed-tree-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .seed-tree-name {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .seed-tree-sub {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .seed-slot-select {
+            width: 100%;
+            background: #10101a;
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-family: 'Inconsolata', monospace;
+            font-size: 0.74rem;
+            padding: 3px 6px;
+            cursor: pointer;
+        }
+
+        .seed-slot-select:focus {
+            outline: none;
+            border-color: var(--accent-green);
         }
 
         #seed-dropdown.visible {
@@ -1074,7 +1294,7 @@
 <div id="top-controls">
     <!-- Seed / Unique Tree Widget (Next to Rules) -->
     <div id="seed-widget-container">
-        <div id="seed-btn-trigger" class="unplanted" role="button" tabindex="0" aria-label="Zaadje / Unieke Boom">
+        <div id="seed-btn-trigger" class="unplanted" role="button" tabindex="0" data-i18n-aria="seedAria" aria-label="Seed / Unique Tree">
             <span id="seed-btn-label" data-tree-i18n="seedBtn">ZAADJE</span>
             <!-- Identical pixel-art seed icon for every player at the start -->
             <svg id="seed-icon-svg" width="26" height="26" viewBox="0 0 16 16" style="image-rendering: pixelated; flex-shrink: 0;">
@@ -1095,14 +1315,17 @@
                     <rect x="9" y="1" width="2" height="2" fill="#69f0ae"/>
                 </g>
             </svg>
+            <span id="seed-notify-badge" aria-hidden="true">1</span>
         </div>
 
         <!-- Hover / Click Menu -->
-        <div id="seed-dropdown" role="dialog" aria-label="Boom menu">
+        <div id="seed-dropdown" role="dialog" data-i18n-aria="seedMenuAria" aria-label="Tree menu">
             <div class="seed-menu-header">
                 <div class="seed-menu-title" id="seed-menu-title">// ONGEPLANT ZAADJE</div>
                 <span class="seed-code-badge" id="seed-code-badge">GAST</span>
             </div>
+
+            <div id="seed-species-pill" class="seed-species-pill" style="display: none;">🌿 Soort: Oude Eik</div>
 
             <div class="seed-stage-row">
                 <span id="seed-stage-name">Klik op het zaadje om te starten!</span>
@@ -1121,6 +1344,26 @@
 
             <div class="seed-water-status" id="seed-water-status">
                 <span id="seed-water-status-text">💧 Wateremmer: Klaar om water te geven!</span>
+            </div>
+
+            <!-- Expansion panel unlocked once first tree reaches 100% -->
+            <div id="seed-expansion-panel" style="display: none;">
+                <div class="seed-expansion-divider"></div>
+
+                <div id="seed-complete-banner" class="seed-complete-banner" style="display: none;">
+                    <div class="seed-complete-title" id="seed-complete-title">🎉 BOOM VOLGROEID (100%)!</div>
+                    <p class="seed-complete-sub" id="seed-complete-sub">
+                        Je boom staat in je verzameling! Start een nieuwe boomsoort of plaats je volgroeide bomen op de 6 menuvakjes.
+                    </p>
+                    <button type="button" id="start-new-tree-btn">🌱 START NIEUWE BOOM (ANDERE SOORT)</button>
+                </div>
+
+                <div class="seed-collection-header">
+                    <span id="seed-collection-title">🏛️ VOLGROEIDE BOMEN &amp; MENUVAKJES</span>
+                    <span id="seed-slots-count">0/6</span>
+                </div>
+                <div id="seed-slots-overview" class="seed-slots-overview"></div>
+                <div id="seed-collection-list" class="seed-collection-list"></div>
             </div>
 
             <button type="button" id="toggle-tree-view-btn">🌳 TOON BOOM (VERBERG GAMES)</button>
@@ -1258,7 +1501,7 @@
     <div class="game-card" style="--card-accent: #ff44aa;">
         <div class="card-corner tl"></div><div class="card-corner br"></div>
         <div class="card-preview" style="--preview-bg: #1b0714;">
-            <svg class="msp-preview-scene" viewBox="0 0 16 16" role="img" aria-label="Animated Mini Spikes Platformer preview" style="image-rendering:pixelated;">
+            <svg class="msp-preview-scene" viewBox="0 0 16 16" role="img" data-i18n-aria="ariaSpikesPreview" aria-label="Animated Mini Spikes Platformer preview" style="image-rendering:pixelated;">
                 <!-- Same minimal pixel-block style as Mini Browser Platformer, with spikes instead of platforms. -->
                 <rect x="0" y="14" width="16" height="1" fill="#ff44aa" opacity=".45"/>
                 <rect x="0" y="15" width="16" height="1" fill="#ff44aa" opacity=".12"/>
@@ -1585,7 +1828,7 @@
             <div class="info-tag-list">
                 <span class="info-tag">CREATIVE FIRE</span><span class="info-tag">FALLEN TECH</span><span class="info-tag">CALM STORY</span>
             </div>
-            <p style="margin-top:12px;">CREATIVE FIRE, FALLEN TECH &amp; CALM STORY — by PlatypusPai · Made with Music Maker JAM</p>
+            <p style="margin-top:12px;" data-i18n="infMusicCredits">CREATIVE FIRE, FALLEN TECH &amp; CALM STORY — by PlatypusPai · Made with Music Maker JAM</p>
         </div>
     </div>
 </div>
@@ -1603,6 +1846,12 @@
 <script>
 const i18n = {
   en: {
+    metaDesc: "Play the best free pixel games directly in your browser on Plixo-Arcade. Discover our retro arcade and pixel art games!",
+    seedAria: "Seed / Unique Tree",
+    seedMenuAria: "Tree menu",
+    ariaSpikesPreview: "Animated Mini Spikes Platformer preview",
+    bucketAria: "Water bucket for the tree",
+    bucketTitle: "Drag the water bucket to the tree to water it (1x per hour)",
     subtitle: "12 games &nbsp;·&nbsp; play in browser &nbsp;·&nbsp; school project <span>_</span>",
     accountNotice: "New to Plixo? Go to the Leaderboard tab to create an account or log in with an existing Plixo account.", accountNoticeLink: "Open Leaderboard",
     navHome: "▶ HOME", navContact: "✉ CONTACT", navInfo: "ℹ INFO", navLb: "LEADERBOARD", navSkin: "SKIN",
@@ -1627,12 +1876,14 @@ const i18n = {
     infT2: "// THE GAMES", infP2: "There are currently 12 games available: DVD+, Dino World, Mini Browser Platformer, Mini Spikes Platformer, One Square, Dodging Arena, Bug Escape, Money Digger, Lucky Guy, Mini Apocalypse, Time Ticker and THE END. All games are playable directly in your browser.",
     infT3: "// TECHNOLOGY", infP3: "Most games are built with HTML, CSS and JavaScript. Mini Apocalypse, Dodging Arena, THE END and Bug Escape are made with Scratch.",
     infT4: "// MUSIC", infP4: "The music in Plixo-Arcade is made by PlatypusPai using the Music Maker JAM app.",
+    infMusicCredits: "CREATIVE FIRE, FALLEN TECH &amp; CALM STORY — by PlatypusPai · Made with Music Maker JAM",
     lbTitle: "LEADERBOARD", lbDesc: "Live leaderboards for all Plixo-Arcade games.", lbSpeler: "// PLAYER", lbBtnNaam: "CHANGE NAME",
     lbMdMeta: "clicks", lbPfMeta: "best time", lbLgMeta: "highest level", lbNotice: "⚠ Scores are saved locally per browser.",
     lbMT: "// CHOOSE YOUR NAME", lbMP: "This name will be used to identify you on the leaderboards.", lbMPh: "Your player name...", lbMBtn: "► CONFIRM NAME",
     lbLoad: "Loading", lbConn: "Connecting", lbEmpty: "Not done yet.", lbRank: "Your rank: #", lbAlert: "Please enter a player name!",
     foot: "This is a school project:) &nbsp;·&nbsp; Free to play &nbsp;·&nbsp;",
     snakeStart: "START",
+    snakeScore: "SCORE: ",
     rulesBtn: "RULES",
     rulesTitle: "// ARCADE RULES",
     rule1: "<strong>No autoclickers</strong><br><span style='font-size:0.65rem;'>Penalty: Green ➔ Yellow ➔ Red (Ban)</span>",
@@ -1643,6 +1894,12 @@ const i18n = {
     cheatRed: "ACCOUNT BANNED! You broke the rules. Your account and scores have been deleted."
   },
   nl: {
+    metaDesc: "Speel de leukste gratis pixel games direct in je browser op Plixo-Arcade. Ontdek onze retro arcade en pixel art spellen!",
+    seedAria: "Zaadje / Unieke Boom",
+    seedMenuAria: "Boom menu",
+    ariaSpikesPreview: "Geanimeerde voorvertoning van Mini Spikes Platformer",
+    bucketAria: "Wateremmer voor de boom",
+    bucketTitle: "Sleep de wateremmer naar de boom om water te geven (1x per uur)",
     subtitle: "12 games &nbsp;·&nbsp; speel in de browser &nbsp;·&nbsp; schoolproject <span>_</span>",
     accountNotice: "Nieuw op Plixo? Ga naar het tabblad Ranglijst om een account aan te maken of in te loggen met een bestaand Plixo-account.", accountNoticeLink: "Open ranglijst",
     navHome: "▶ START", navContact: "✉ CONTACT", navInfo: "ℹ INFO", navLb: "RANGLIJST", navSkin: "SKINS",
@@ -1664,15 +1921,17 @@ const i18n = {
     conLMsg: "// BERICHT", conPMsg: "Schrijf hier je bericht...", conBtn: "► VERSTUUR BERICHT",
     conSucc: "✓ BERICHT ONTVANGEN!<br><br>We reageren zo snel mogelijk (check je mail).", conSending: "VERZENDEN...", conError: "Er is iets misgegaan. Probeer het opnieuw.",
     infT1: "// WAT IS PLIXO-ARCADE?", infP1: "Plixo-Arcade is een collectie van kleine browsergames, gemaakt voor een schoolproject. Alle spellen zijn gratis te spelen in de browser.",
-    infT2: "// DE SPELLEN", infP2: "Er zijn momenteel 12 games beschikbaar: DVD+, Dino World, Mini Browser Platformer, Mini Spikes Platformer, One Square, Dodging Arena, Bug Escape, Money Digger, Lucky Guy, Mini Apocalypse, Time Ticker en THE END.",
+    infT2: "// DE SPELLEN", infP2: "Er zijn momenteel 12 games beschikbaar: DVD+, Dino World, Mini Browser Platformer, Mini Spikes Platformer, One Square, Dodging Arena, Bug Escape, Money Digger, Lucky Guy, Mini Apocalypse, Time Ticker en THE END. Alle games zijn direct in je browser te spelen.",
     infT3: "// TECHNOLOGIE", infP3: "De meeste spellen zijn gebouwd met HTML, CSS en JavaScript. Mini Apocalypse, Dodging Arena, THE END en Bug Escape zijn gemaakt met Scratch.",
     infT4: "// MUZIEK", infP4: "De muziek in Plixo-Arcade is gemaakt door PlatypusPai met de Music Maker JAM-app.",
+    infMusicCredits: "CREATIVE FIRE, FALLEN TECH &amp; CALM STORY — door PlatypusPai · Gemaakt met Music Maker JAM",
     lbTitle: "LEADERBOARD", lbDesc: "Live ranglijsten voor alle Plixo-Arcade games.", lbSpeler: "// SPELER", lbBtnNaam: "NAAM WIJZIGEN",
     lbMdMeta: "clicks", lbPfMeta: "beste tijd", lbLgMeta: "hoogste level", lbNotice: "⚠ Scores worden lokaal opgeslagen per browser.",
     lbMT: "// KIES JE NAAM", lbMP: "Deze naam wordt gebruikt om jezelf te herkennen in de ranglijsten.", lbMPh: "Jouw spelernaam...", lbMBtn: "► BEVESTIG NAAM",
     lbLoad: "Laden", lbConn: "Verbinden", lbEmpty: "Nog geen data.", lbRank: "Je ranking: #", lbAlert: "Voer een spelernaam in!",
     foot: "Dit is een schoolproject:) &nbsp;·&nbsp; Gratis spelen &nbsp;·&nbsp;",
     snakeStart: "START",
+    snakeScore: "SCORE: ",
     rulesBtn: "REGELS",
     rulesTitle: "// ARCADE REGELS",
     rule1: "<strong>Geen autoclicker</strong><br><span style='font-size:0.65rem;'>Straf: Groen ➔ Geel ➔ Rood (Ban)</span>",
@@ -1683,43 +1942,52 @@ const i18n = {
     cheatRed: "ACCOUNT VERBANNEN! Je hebt de regels verbroken. Je account en scores zijn verwijderd."
   },
   fr: {
+    metaDesc: "Jouez aux meilleurs jeux pixel gratuits directement dans votre navigateur sur Plixo-Arcade. Découvrez nos jeux d'arcade rétro et pixel art !",
+    seedAria: "Graine / Arbre Unique",
+    seedMenuAria: "Menu de l'arbre",
+    ariaSpikesPreview: "Aperçu animé de Mini Spikes Platformer",
+    bucketAria: "Seau d'eau pour l'arbre",
+    bucketTitle: "Glisse le seau d'eau vers l'arbre pour l'arroser (1x par heure)",
     subtitle: "12 jeux &nbsp;·&nbsp; jouez dans le navigateur &nbsp;·&nbsp; projet scolaire <span>_</span>",
     accountNotice: "Vous découvrez Plixo ? Allez dans l’onglet Classement pour créer un compte ou vous connecter avec un compte Plixo existant.", accountNoticeLink: "Ouvrir le classement",
     navHome: "▶ ACCUEIL", navContact: "✉ CONTACT", navInfo: "ℹ INFO", navLb: "CLASSEMENT", navSkin: "SKINS",
-    tagSim: "// 10 · simulation", descDvd: "L'ultime simulateur de rebond de DVD avec améliorations, skins et prédictions!",
-    tagDino: "// 01 · simulation", descDino: "Les dinosaures survivraient-ils sans l'astéroïde? Découvrez-le!", btnExt: "⬡ EXTENSION",
-    tagPlat: "// 02 · plate-forme", descPlat: "Saute, cours et gagne!",
+    tagSim: "// 10 · simulation", descDvd: "L'ultime simulateur de rebond de DVD avec améliorations, skins et prédictions !",
+    tagDino: "// 01 · simulation", descDino: "Les dinosaures survivraient-ils sans l'astéroïde ? Découvrez-le !", btnExt: "⬡ EXTENSION",
+    tagPlat: "// 02 · plate-forme", descPlat: "Saute, cours et gagne !",
     tagSpikes: "// 03 · plateforme de précision", descSpikes: "Évite les pics et fais la course contre d’autres joueurs.",
     tagSq: "// 03 · bac à sable", descSq: "La simplicité à son meilleur. Un bloc, une créativité infinie.",
-    tagDod: "// 04 · esquive", descDod: "Esquivez tout. Des réflexes mis à l'épreuve!",
-    tagBug: "// 07 · esquive", descBug: "Esquivez les ballons et survivez le plus longtemps possible!",
-    tagApoc: "// 08 · survie", descApoc: "Survivez aux vagues infinies de zombies.",
-    tagMon: "// 05 · clic & collecte", descMon: "Cliquez et récoltez autant d'argent que possible!", btnMob: "📱 MOBILE",
+    tagDod: "// 04 · esquive", descDod: "Esquivez tout. Des réflexes mis à l'épreuve !",
+    tagBug: "// 07 · esquive", descBug: "Esquivez les ballons et survivez le plus longtemps possible !",
+    tagApoc: "// 08 · survie", descApoc: "Survivez aux vagues infinies de zombies et restez en vie le plus longtemps possible.",
+    tagMon: "// 05 · clic & collecte", descMon: "Cliquez et récoltez autant d'argent que possible !", btnMob: "📱 MOBILE",
     tagLuck: "// 06 · chance", descLuck: "Mode chaos pur. Choisissez votre numéro et survivez.",
-    tagTime: "// 09 · faits", descTime: "Regardez les faits en temps réel s'accumuler seconde par seconde!",
-    tagEnd: "// 12 · finale", titleEnd: "THE END", descEnd: "La conclusion finale du projet et l'expérience interactive!",
+    tagTime: "// 09 · faits", descTime: "Regardez les faits en temps réel s'accumuler seconde par seconde dans un style cahier !",
+    tagEnd: "// 12 · finale", titleEnd: "THE END", descEnd: "La conclusion finale du projet et l'expérience interactive !",
     btnPlay: "▶ JOUER",
-    conTitle: "✉ NOUS CONTACTER", conDesc: "Questions, retours ou juste un bonjour? Envoyez-nous un message!",
+    conTitle: "✉ NOUS CONTACTER", conDesc: "Questions, retours ou juste un bonjour ? Envoyez-nous un message — nous lisons tout !",
     conLName: "// NOM", conPName: "Votre nom...", conLEmail: "// E-MAIL", conPEmail: "votre@email.com",
     conLMsg: "// MESSAGE", conPMsg: "Écrivez votre message ici...", conBtn: "► ENVOYER",
-    conSucc: "✓ MESSAGE REÇU!<br><br>Nous répondrons dès que possible.", conSending: "ENVOI...", conError: "Une erreur s’est produite. Veuillez réessayer.",
-    infT1: "// QU'EST-CE QUE PLIXO-ARCADE?", infP1: "Plixo-Arcade est une collection de petits jeux sur navigateur réalisés dans le cadre d'un projet scolaire.",
-    infT2: "// LES JEUX", infP2: "12 jeux sont actuellement disponibles: DVD+, Dino World, Mini Browser Platformer, Mini Spikes Platformer, One Square, Dodging Arena, Bug Escape, Money Digger, Lucky Guy, Mini Apocalypse, Time Ticker et THE END.",
-    infT3: "// TECHNOLOGIE", infP3: "Tous les jeux sont construits en HTML, CSS, JavaScript et Python.",
+    conSucc: "✓ MESSAGE REÇU !<br><br>Nous répondrons dès que possible (vérifiez vos e-mails).", conSending: "ENVOI...", conError: "Une erreur s’est produite. Veuillez réessayer.",
+    infT1: "// QU'EST-CE QUE PLIXO-ARCADE ?", infP1: "Plixo-Arcade est une collection de petits jeux sur navigateur réalisés dans le cadre d'un projet scolaire. Tous les jeux sont gratuits directement dans votre navigateur.",
+    infT2: "// LES JEUX", infP2: "12 jeux sont actuellement disponibles : DVD+, Dino World, Mini Browser Platformer, Mini Spikes Platformer, One Square, Dodging Arena, Bug Escape, Money Digger, Lucky Guy, Mini Apocalypse, Time Ticker et THE END. Tous les jeux sont jouables directement dans votre navigateur.",
+    infT3: "// TECHNOLOGIE", infP3: "La plupart des jeux sont construits en HTML, CSS et JavaScript. Mini Apocalypse, Dodging Arena, THE END et Bug Escape sont réalisés avec Scratch.",
+    infT4: "// MUSIQUE", infP4: "La musique de Plixo-Arcade a été créée par PlatypusPai avec l'application Music Maker JAM.",
+    infMusicCredits: "CREATIVE FIRE, FALLEN TECH &amp; CALM STORY — par PlatypusPai · Créé avec Music Maker JAM",
     lbTitle: "CLASSEMENT", lbDesc: "Classements en direct pour tous les jeux Plixo-Arcade.", lbSpeler: "// JOUEUR", lbBtnNaam: "CHANGER NOM",
     lbMdMeta: "clics", lbPfMeta: "meilleur temps", lbLgMeta: "niveau max", lbNotice: "⚠ Les scores sont sauvegardés localement.",
     lbMT: "// CHOISISSEZ VOTRE NOM", lbMP: "Ce nom vous identifiera dans les classements.", lbMPh: "Votre nom de joueur...", lbMBtn: "► CONFIRMER",
-    lbLoad: "Chargement", lbConn: "Connexion", lbEmpty: "Pas de données.", lbRank: "Votre rang: #", lbAlert: "Veuillez entrer un nom!",
-    foot: "Projet scolaire:) &nbsp;·&nbsp; Gratuit &nbsp;·&nbsp;",
+    lbLoad: "Chargement", lbConn: "Connexion", lbEmpty: "Pas de données.", lbRank: "Votre rang : #", lbAlert: "Veuillez entrer un nom !",
+    foot: "Projet scolaire :) &nbsp;·&nbsp; Gratuit &nbsp;·&nbsp;",
     snakeStart: "JOUER",
+    snakeScore: "SCORE : ",
     rulesBtn: "RÈGLES",
     rulesTitle: "// RÈGLES DE L'ARCADE",
-    rule1: "<strong>Pas d'autoclicker</strong><br><span style='font-size:0.65rem;'>Pénalité: Vert ➔ Jaune ➔ Rouge (Ban)</span>",
-    rule2: "<strong>Pas de piratage / modif. de code</strong><br><span style='font-size:0.65rem;'>Pénalité: Vert ➔ Rouge (Ban)</span>",
-    rule3: "<strong>Pas de modèles d'IA</strong><br><span style='font-size:0.65rem;'>Pénalité: Vert ➔ Jaune ➔ Rouge (Ban)</span>",
-    cheatNoAccount: "Vous avez été expulsé pour tricherie! Jouez équitablement.",
-    cheatYellow: "ATTENTION! Triche détectée. Votre statut est JAUNE. La prochaine infraction = ban.",
-    cheatRed: "COMPTE BANNI! Vous avez enfreint les règles. Votre compte et vos scores ont été supprimés."
+    rule1: "<strong>Pas d'autoclicker</strong><br><span style='font-size:0.65rem;'>Pénalité : Vert ➔ Jaune ➔ Rouge (Ban)</span>",
+    rule2: "<strong>Pas de piratage / modif. de code</strong><br><span style='font-size:0.65rem;'>Pénalité : Vert ➔ Rouge (Ban)</span>",
+    rule3: "<strong>Pas de modèles d'IA</strong><br><span style='font-size:0.65rem;'>Pénalité : Vert ➔ Jaune ➔ Rouge (Ban)</span>",
+    cheatNoAccount: "Vous avez été expulsé pour tricherie ! Jouez équitablement.",
+    cheatYellow: "ATTENTION ! Triche détectée. Votre statut est JAUNE. La prochaine infraction = ban.",
+    cheatRed: "COMPTE BANNI ! Vous avez enfreint les règles. Votre compte et vos scores ont été supprimés."
   }
 };
 
@@ -1729,10 +1997,49 @@ window.t = function(key) {
   return dictionary[key] !== undefined ? dictionary[key] : (i18n['en'][key] !== undefined ? i18n['en'][key] : key);
 };
 
+function translateExternalWidgets(lang) {
+  // Vangnet voor eventuele dynamische UI-elementen uit externe scripts (zoals plixo-music.js)
+  const musicTranslations = {
+    'music: on': { en: 'MUSIC: ON', nl: 'MUZIEK: AAN', fr: 'MUSIQUE : ON' },
+    'music: off': { en: 'MUSIC: OFF', nl: 'MUZIEK: UIT', fr: 'MUSIQUE : OFF' },
+    'muziek: aan': { en: 'MUSIC: ON', nl: 'MUZIEK: AAN', fr: 'MUSIQUE : ON' },
+    'muziek: uit': { en: 'MUSIC: OFF', nl: 'MUZIEK: UIT', fr: 'MUSIQUE : OFF' },
+    'musique : on': { en: 'MUSIC: ON', nl: 'MUZIEK: AAN', fr: 'MUSIQUE : ON' },
+    'musique : off': { en: 'MUSIC: OFF', nl: 'MUZIEK: UIT', fr: 'MUSIQUE : OFF' },
+    'music on': { en: 'MUSIC ON', nl: 'MUZIEK AAN', fr: 'MUSIQUE ON' },
+    'music off': { en: 'MUSIC OFF', nl: 'MUZIEK UIT', fr: 'MUSIQUE OFF' },
+    'muziek aan': { en: 'MUSIC ON', nl: 'MUZIEK AAN', fr: 'MUSIQUE ON' },
+    'muziek uit': { en: 'MUSIC OFF', nl: 'MUZIEK UIT', fr: 'MUSIQUE OFF' },
+    'sound: on': { en: 'SOUND: ON', nl: 'GELUID: AAN', fr: 'SON : ON' },
+    'sound: off': { en: 'SOUND: OFF', nl: 'GELUID: UIT', fr: 'SON : OFF' },
+    'geluid: aan': { en: 'SOUND: ON', nl: 'GELUID: AAN', fr: 'SON : ON' },
+    'geluid: uit': { en: 'SOUND: OFF', nl: 'GELUID: UIT', fr: 'SON : OFF' }
+  };
+  const musicPlayer = document.getElementById('plixo-music-player');
+  if (musicPlayer) {
+    musicPlayer.querySelectorAll('button, span, div, label, p, h3, h4').forEach(el => {
+      if (el.children.length === 0 && el.textContent) {
+        const raw = el.textContent.trim();
+        const key = raw.toLowerCase();
+        if (musicTranslations[key] && musicTranslations[key][lang]) {
+          el.textContent = musicTranslations[key][lang];
+        }
+      }
+    });
+  }
+}
+
 function applyTranslations() {
   const lang = localStorage.getItem('app_lang') || 'en';
   document.documentElement.lang = lang;
-  document.getElementById('lang-select').value = lang;
+  const selectEl = document.getElementById('lang-select');
+  if (selectEl) selectEl.value = lang;
+
+  const metaDesc = document.getElementById('meta-description');
+  if (metaDesc) {
+    metaDesc.setAttribute('content', t('metaDesc'));
+  }
+
   const notice = document.getElementById('plixo-account-notice');
   if (notice) {
     const accountCandidates = ['pg_account_code','pg_player_id','plixo_sync_code'];
@@ -1748,10 +2055,35 @@ function applyTranslations() {
     el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
   });
 
-  document.querySelectorAll('iframe').forEach(iframe => {
-    iframe.contentWindow.postMessage({ type: 'changeLang', lang: lang }, '*');
+  document.querySelectorAll('[data-i18n-title]').forEach(el => {
+    el.setAttribute('title', t(el.getAttribute('data-i18n-title')));
   });
+
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+
+  const snakeScoreEl = document.getElementById('snake-score');
+  if (snakeScoreEl) {
+    const currentScoreVal = snakeScoreEl.dataset.scoreValue || '0';
+    snakeScoreEl.innerText = t('snakeScore') + currentScoreVal;
+  }
+
+  if (typeof window.refreshTreeTranslations === 'function') {
+    window.refreshTreeTranslations();
+  }
+
+  translateExternalWidgets(lang);
+
+  document.querySelectorAll('iframe').forEach(iframe => {
+    try {
+      iframe.contentWindow.postMessage({ type: 'changeLang', lang: lang }, '*');
+    } catch (_) {}
+  });
+
+  window.dispatchEvent(new CustomEvent('plixoLangChange', { detail: { lang: lang } }));
 }
+window.applyTranslations = applyTranslations;
 
 document.getElementById('lang-select').addEventListener('change', (e) => {
   localStorage.setItem('app_lang', e.target.value);
@@ -1915,7 +2247,8 @@ document.addEventListener('DOMContentLoaded', applyTranslations);
             scoreElement.style.cssText = 'position:fixed; top:20px; left:20px; color:#ffdd00; font-family:"Press Start 2P", "Inconsolata", monospace; font-size:16px; font-weight:bold; pointer-events:none; z-index:10000; text-shadow: 2px 2px 0 #000; display:none;';
             document.body.appendChild(scoreElement);
         }
-        scoreElement.innerText = 'SCORE: 0';
+        scoreElement.dataset.scoreValue = '0';
+        scoreElement.innerText = (window.t ? window.t('snakeScore') : 'SCORE: ') + '0';
         scoreElement.style.display = 'none';
         
         for(let i=0; i<3; i++) {
@@ -2020,7 +2353,7 @@ document.addEventListener('DOMContentLoaded', applyTranslations);
         if (nextX === food.x && nextY === food.y) {
             const el = createBlock(snakeColor, 10);
             tail = {x: nextX, y: nextY, el: el}; snake.unshift(tail);
-            score++; if (scoreElement) scoreElement.innerText = 'SCORE: ' + score; 
+            score++; if (scoreElement) { scoreElement.dataset.scoreValue = String(score); scoreElement.innerText = (window.t ? window.t('snakeScore') : 'SCORE: ') + score; } 
             
             // MISSIONS: Snake charmer (Tracking the max score reached)
             setPlixoMaxProgress('dm_10', score, true); // Daily mission: score 5
@@ -2273,7 +2606,7 @@ document.addEventListener("DOMContentLoaded", function() {
 <div id="plixo-tree-toast"></div>
 
 <!-- Draggable Water Bucket positioned on top of the Music On/Off button -->
-<div id="plixo-water-bucket" role="button" tabindex="0" aria-label="Wateremmer voor de boom" title="Sleep de wateremmer naar de boom om water te geven (1x per uur)">
+<div id="plixo-water-bucket" role="button" tabindex="0" data-i18n-aria="bucketAria" data-i18n-title="bucketTitle" aria-label="Water bucket for the tree" title="Drag the water bucket to the tree to water it (1x per hour)">
     <svg id="water-bucket-svg" width="32" height="32" viewBox="0 0 16 16" style="image-rendering: pixelated;">
         <!-- Handle -->
         <rect x="5" y="1" width="6" height="1" fill="#b0bec5"/>
@@ -2306,12 +2639,177 @@ document.addEventListener("DOMContentLoaded", function() {
     const PASSIVE_GROWTH_PER_SEC = 0.000012;
     const WATER_GROWTH_BONUS = 0.025; // Smoothly eased in over time — never a sudden visual jump!
 
+    const MENU_SLOT_IDS = ['home', 'skin', 'leaderboard', 'contact', 'info', 'music'];
+
+    // Christmas event window: 1 week before Dec 25 (Dec 18) through 1 week after Dec 25 (Jan 1)
+    function isChristmasSeason(dateObj = new Date()) {
+        const month = dateObj.getMonth(); // 0 = Jan, 11 = Dec
+        const day = dateObj.getDate();
+        return (month === 11 && day >= 18) || (month === 0 && day <= 1);
+    }
+
+    const TREE_SPECIES = {
+        oak: {
+            id: 'oak',
+            icon: '🌳',
+            name: { nl: 'Oude Eik', en: 'Ancient Oak', fr: 'Chêne Ancien' },
+            bark: { trunk: '#5c4033', mid: '#6e4e3d', light: '#8a6650', moss: '#3e6b3e' },
+            foliage: { deep: '#1b5e20', mid: '#2e7d32', bright: '#00e676', blossom: '#ffca28' },
+            shape: 'broad',
+            spreadBias: 0.44,
+            decayBias: 0.74
+        },
+        sakura: {
+            id: 'sakura',
+            icon: '🌸',
+            name: { nl: 'Kersenbloesem', en: 'Cherry Blossom', fr: 'Cerisier Sakura' },
+            bark: { trunk: '#4a322d', mid: '#63433d', light: '#7d564f', moss: '#4a7042' },
+            foliage: { deep: '#ad1457', mid: '#f06292', bright: '#f8bbd0', blossom: '#ffffff' },
+            shape: 'sweeping',
+            spreadBias: 0.48,
+            decayBias: 0.75
+        },
+        willow: {
+            id: 'willow',
+            icon: '🌿',
+            name: { nl: 'Treurwilg', en: 'Weeping Willow', fr: 'Saule Pleureur' },
+            bark: { trunk: '#4e4637', mid: '#695f4b', light: '#82765e', moss: '#3b6643' },
+            foliage: { deep: '#004d40', mid: '#00897b', bright: '#64ffda', blossom: '#b2ff59' },
+            shape: 'weeping',
+            spreadBias: 0.46,
+            decayBias: 0.76
+        },
+        maple: {
+            id: 'maple',
+            icon: '🍁',
+            name: { nl: 'Herfst-Esdoorn', en: 'Autumn Maple', fr: 'Érable d’Automne' },
+            bark: { trunk: '#593628', mid: '#784836', light: '#995e47', moss: '#6d4c41' },
+            foliage: { deep: '#8e1b00', mid: '#e65100', bright: '#ffab00', blossom: '#ffd740' },
+            shape: 'broad',
+            spreadBias: 0.43,
+            decayBias: 0.74
+        },
+        pine: {
+            id: 'pine',
+            icon: '🌲',
+            name: { nl: 'Alpen-Den', en: 'Alpine Pine', fr: 'Pin Alpin' },
+            bark: { trunk: '#4a3525', mid: '#634732', light: '#7d5c43', moss: '#2e7d32' },
+            foliage: { deep: '#0d3b22', mid: '#1b5e20', bright: '#52b788', blossom: '#a5d6a7' },
+            shape: 'conifer',
+            spreadBias: 0.36,
+            decayBias: 0.73
+        },
+        birch: {
+            id: 'birch',
+            icon: '🌾',
+            name: { nl: 'Zilverberk', en: 'Silver Birch', fr: 'Bouleau Blanc' },
+            bark: { trunk: '#cfd8dc', mid: '#eceff1', light: '#ffffff', moss: '#558b2f' },
+            foliage: { deep: '#558b2f', mid: '#9ccc65', bright: '#ffee58', blossom: '#fff59d' },
+            shape: 'birch',
+            spreadBias: 0.34,
+            decayBias: 0.76
+        },
+        astral: {
+            id: 'astral',
+            icon: '🔮',
+            name: { nl: 'Astrale Kristalboom', en: 'Astral Crystal Tree', fr: 'Arbre Astral' },
+            bark: { trunk: '#2a1b47', mid: '#4527a0', light: '#673ab7', moss: '#00bcd4' },
+            foliage: { deep: '#311b92', mid: '#7c4dff', bright: '#b388ff', blossom: '#00e5ff' },
+            shape: 'sweeping',
+            spreadBias: 0.45,
+            decayBias: 0.75
+        },
+        ginkgo: {
+            id: 'ginkgo',
+            icon: '🍂',
+            name: { nl: 'Gouden Ginkgo', en: 'Golden Ginkgo', fr: 'Ginkgo Doré' },
+            bark: { trunk: '#5d4037', mid: '#795548', light: '#a1887f', moss: '#689f38' },
+            foliage: { deep: '#f57f17', mid: '#fbc02d', bright: '#fff176', blossom: '#ffffff' },
+            shape: 'broad',
+            spreadBias: 0.41,
+            decayBias: 0.74
+        },
+        bamboo: {
+            id: 'bamboo',
+            icon: '🎋',
+            name: { nl: 'Reuzenbamboe', en: 'Giant Bamboo', fr: 'Bambou Géant' },
+            bark: { trunk: '#2e7d32', mid: '#43a047', light: '#81c784', moss: '#1b5e20' },
+            foliage: { deep: '#1b5e20', mid: '#4caf50', bright: '#b9f6ca', blossom: '#e8f5e9' },
+            shape: 'bamboo',
+            spreadBias: 0.32,
+            decayBias: 0.72
+        },
+        coral: {
+            id: 'coral',
+            icon: '🌺',
+            name: { nl: 'Koraalboom', en: 'Dragon Coral Tree', fr: 'Arbre Corail' },
+            bark: { trunk: '#37292c', mid: '#523c41', light: '#6e5057', moss: '#ad1457' },
+            foliage: { deep: '#880e4f', mid: '#ff1744', bright: '#ff8a80', blossom: '#ffd180' },
+            shape: 'sweeping',
+            spreadBias: 0.47,
+            decayBias: 0.74
+        },
+        jacaranda: {
+            id: 'jacaranda',
+            icon: '🪻',
+            name: { nl: 'Paarse Jacaranda', en: 'Purple Jacaranda', fr: 'Jacaranda Violet' },
+            bark: { trunk: '#4e342e', mid: '#6d4c41', light: '#8d6e63', moss: '#4a7042' },
+            foliage: { deep: '#4a148c', mid: '#8e24aa', bright: '#ce93d8', blossom: '#f3e5f5' },
+            shape: 'sweeping',
+            spreadBias: 0.46,
+            decayBias: 0.75
+        },
+        christmas: {
+            id: 'christmas',
+            icon: '🎄',
+            name: { nl: 'Kerstboom', en: 'Christmas Tree', fr: 'Sapin de Noël' },
+            bark: { trunk: '#4e342e', mid: '#6d4c41', light: '#8d6e63', moss: '#e0f7fa' },
+            foliage: { deep: '#0b3d1e', mid: '#145a32', bright: '#2ecc71', blossom: '#ff1744' },
+            shape: 'christmas',
+            spreadBias: 0.38,
+            decayBias: 0.74
+        }
+    };
+
+    const REGULAR_SPECIES_IDS = [
+        'oak', 'sakura', 'willow', 'maple', 'pine', 'birch',
+        'astral', 'ginkgo', 'bamboo', 'coral', 'jacaranda'
+    ];
+
+    function getSpeciesInfo(speciesId) {
+        return TREE_SPECIES[speciesId] || TREE_SPECIES.oak;
+    }
+
+    function getSpeciesDisplayName(speciesId) {
+        const lang = localStorage.getItem('app_lang') || 'nl';
+        const info = getSpeciesInfo(speciesId);
+        return (info.name && (info.name[lang] || info.name.nl)) || speciesId;
+    }
+
+    // Choose species ONLY when planting a new seed; once chosen, it stays locked for the entire growth cycle!
+    function pickSpeciesForNewTree(code, treeIndex, previousSpeciesId) {
+        if (isChristmasSeason()) {
+            return 'christmas';
+        }
+        const rng = mulberry32(hashString((code || 'PLIXO-DEFAULT-GUEST-0000') + ':species:' + treeIndex));
+        const pool = REGULAR_SPECIES_IDS.filter(id => id !== previousSpeciesId);
+        const idx = (treeIndex + Math.floor(rng() * pool.length)) % pool.length;
+        return pool[idx];
+    }
+
+    // For already-planted trees from before this update, assign a deterministic non-seasonal species so they never abruptly change
+    function pickLegacySpecies(code) {
+        const rng = mulberry32(hashString((code || 'PLIXO-DEFAULT-GUEST-0000') + ':legacy_species'));
+        return REGULAR_SPECIES_IDS[Math.floor(rng() * REGULAR_SPECIES_IDS.length)];
+    }
+
     const TREE_I18N = {
         nl: {
             seedBtn: 'ZAADJE',
             treeBtn: 'BOOM',
             unplantedTitle: '// ONGEPLANT ZAADJE',
             plantedTitle: '// JOUW UNIEKE BOOM',
+            speciesLabel: 'Soort',
             clickToStart: 'Klik op het zaadje om het groeiproces te starten!',
             stage0: 'Ontkiemend zaadje in de aarde',
             stage1: 'Pril kiemplantje',
@@ -2329,17 +2827,35 @@ document.addEventListener("DOMContentLoaded", function() {
             hudTitle: '// JOUW UNIEKE BOOM',
             hudDesc: 'Groeit vanaf de onderkant van je scherm · Sleep de wateremmer van de muziekknop hierheen (1x/uur).',
             dropHint: '💧 LAAT LOS OM JE BOOM WATER TE GEVEN',
-            toastPlanted: '🌱 Zaadje geplant! Jouw unieke boom is begonnen met groeien onderaan je scherm.',
+            toastPlanted: '🌱 Zaadje geplant! Jouw unieke {species} is begonnen met groeien.',
+            toastNewTree: '🌱 Nieuw zaadje geplant! Er groeit nu een {species}.',
             toastNeedPlant: '🌱 Klik eerst op het zaadje naast REGELS om het groeiproces te starten!',
             toastWatered: '💧 Water gegeven! Je unieke boom neemt het water langzaam op en groeit verder.',
             toastCooldown: '⏳ Je boom heeft al water gehad! Probeer het over {m} min opnieuw.',
-            guestBadge: 'GEEN CODE'
+            guestBadge: 'GEEN CODE',
+            codeBadgeTitle: '20-cijferige code: ',
+            guestBadgeTitle: 'Log in bij Leaderboard om je boom aan je 20-cijferige code te koppelen',
+            completeTitle: '🎉 BOOM VOLGROEID (100%)!',
+            completeSub: 'Je boom staat in je verzameling! Start een nieuwe boomsoort of plaats je bomen als miniatuur op de 6 menuvakjes.',
+            startNewTreeBtn: '🌱 START NIEUWE BOOM (ANDERE SOORT)',
+            collectionTitle: '🏛️ VOLGROEIDE BOMEN & MENUVAKJES',
+            noSlotOption: '— Niet op menuvak —',
+            treeNumberLabel: 'Boom #{n}',
+            slotNames: {
+                home: 'Home',
+                skin: 'Skins',
+                leaderboard: 'Leaderboard',
+                contact: 'Contact',
+                info: 'Info',
+                music: 'Music'
+            }
         },
         en: {
             seedBtn: 'SEED',
             treeBtn: 'TREE',
             unplantedTitle: '// UNPLANTED SEED',
             plantedTitle: '// YOUR UNIQUE TREE',
+            speciesLabel: 'Species',
             clickToStart: 'Click the seed to start the growth process!',
             stage0: 'Germinating seed in soil',
             stage1: 'Tiny newborn sprout',
@@ -2357,17 +2873,35 @@ document.addEventListener("DOMContentLoaded", function() {
             hudTitle: '// YOUR UNIQUE TREE',
             hudDesc: 'Growing from the bottom of your screen · Drag the water bucket from the music button here (1x/hr).',
             dropHint: '💧 RELEASE TO WATER YOUR TREE',
-            toastPlanted: '🌱 Seed planted! Your unique tree has started growing at the bottom of your screen.',
+            toastPlanted: '🌱 Seed planted! Your unique {species} has started growing.',
+            toastNewTree: '🌱 New seed planted! A {species} is now growing.',
             toastNeedPlant: '🌱 Click the seed next to RULES first to start growing!',
             toastWatered: '💧 Watered! Your unique tree is slowly absorbing the water and growing.',
             toastCooldown: '⏳ Already watered! Try again in {m} min.',
-            guestBadge: 'NO CODE'
+            guestBadge: 'NO CODE',
+            codeBadgeTitle: '20-character code: ',
+            guestBadgeTitle: 'Log in at Leaderboard to link your tree to your 20-character code',
+            completeTitle: '🎉 TREE FULL-GROWN (100%)!',
+            completeSub: 'Added to your collection! Start a new tree species or place miniature trees on the 6 menu tabs.',
+            startNewTreeBtn: '🌱 START NEW TREE (NEW SPECIES)',
+            collectionTitle: '🏛️ FULL-GROWN TREES & MENU SLOTS',
+            noSlotOption: '— Not on menu tab —',
+            treeNumberLabel: 'Tree #{n}',
+            slotNames: {
+                home: 'Home',
+                skin: 'Skins',
+                leaderboard: 'Leaderboard',
+                contact: 'Contact',
+                info: 'Info',
+                music: 'Music'
+            }
         },
         fr: {
             seedBtn: 'GRAINE',
             treeBtn: 'ARBRE',
             unplantedTitle: '// GRAINE NON PLANTÉE',
             plantedTitle: '// TON ARBRE UNIQUE',
+            speciesLabel: 'Espèce',
             clickToStart: 'Clique sur la graine pour lancer la croissance !',
             stage0: 'Graine en germination',
             stage1: 'Jeune pousse fragile',
@@ -2385,18 +2919,35 @@ document.addEventListener("DOMContentLoaded", function() {
             hudTitle: '// TON ARBRE UNIQUE',
             hudDesc: 'Pousse depuis le bas de l’écran · Glisse le seau d’eau du bouton musique ici (1x/h).',
             dropHint: '💧 RELÂCHE POUR ARROSER TON ARBRE',
-            toastPlanted: '🌱 Graine plantée ! Ton arbre unique commence à pousser en bas de ton écran.',
+            toastPlanted: '🌱 Graine plantée ! Ton {species} unique commence à pousser.',
+            toastNewTree: '🌱 Nouvelle graine plantée ! Un {species} commence à pousser.',
             toastNeedPlant: '🌱 Clique d’abord sur la graine à côté de RÈGLES pour démarrer !',
             toastWatered: '💧 Arrosé ! Ton arbre unique absorbe doucement l’eau et continue de pousser.',
             toastCooldown: '⏳ Déjà arrosé ! Réessaie dans {m} min.',
-            guestBadge: 'SANS CODE'
+            guestBadge: 'SANS CODE',
+            codeBadgeTitle: 'Code à 20 caractères : ',
+            guestBadgeTitle: 'Connecte-toi dans Classement pour lier ton arbre à ton code à 20 caractères',
+            completeTitle: '🎉 ARBRE MATURE (100%) !',
+            completeSub: 'Ajouté à ta collection ! Lance une nouvelle espèce ou place tes arbres en miniature sur les 6 onglets du menu.',
+            startNewTreeBtn: '🌱 NOUVEL ARBRE (AUTRE ESPÈCE)',
+            collectionTitle: '🏛️ ARBRES MATURES & ONGLETS MENU',
+            noSlotOption: '— Aucun onglet —',
+            treeNumberLabel: 'Arbre #{n}',
+            slotNames: {
+                home: 'Home',
+                skin: 'Skins',
+                leaderboard: 'Leaderboard',
+                contact: 'Contact',
+                info: 'Info',
+                music: 'Music'
+            }
         }
     };
 
     function tt(key) {
         const lang = localStorage.getItem('app_lang') || 'nl';
         const dict = TREE_I18N[lang] || TREE_I18N.nl;
-        return dict[key] || TREE_I18N.nl[key] || key;
+        return dict[key] !== undefined ? dict[key] : (TREE_I18N.nl[key] || key);
     }
 
     function getActivePlayerCode() {
@@ -2418,7 +2969,7 @@ document.addEventListener("DOMContentLoaded", function() {
         return code ? ('plixo_tree_v1_' + code) : 'plixo_tree_v1_guest';
     }
 
-    // Deterministic 32-bit hash + Mulberry32 PRNG keyed strictly to the 20-char player code
+    // Deterministic 32-bit hash + Mulberry32 PRNG keyed to player code + tree index + species
     function hashString(str) {
         let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
         for (let i = 0; i < str.length; i++) {
@@ -2441,43 +2992,23 @@ document.addEventListener("DOMContentLoaded", function() {
         };
     }
 
-    // Build unique genetic blueprint for each 20-character code
-    function buildTreeGenetics(code) {
-        const seedStr = code || 'PLIXO-DEFAULT-GUEST-0000';
+    function buildTreeGenetics(code, treeIndex = 0, speciesId = 'oak') {
+        const spec = getSpeciesInfo(speciesId);
+        const seedStr = (code || 'PLIXO-DEFAULT-GUEST-0000') + ':tree:' + (treeIndex || 0) + ':' + spec.id;
         const rng = mulberry32(hashString(seedStr));
 
-        const barkPalettes = [
-            { trunk: '#5c4033', mid: '#6e4e3d', light: '#8a6650', moss: '#3e6b3e' }, // Warm Oak
-            { trunk: '#4a3525', mid: '#634732', light: '#7d5c43', moss: '#4a7042' }, // Deep Mahogany
-            { trunk: '#6b655e', mid: '#878077', light: '#a69e94', moss: '#4e7a52' }, // Silver Ash
-            { trunk: '#593628', mid: '#784836', light: '#995e47', moss: '#3b6643' }, // Redwood
-            { trunk: '#3d332c', mid: '#52453c', light: '#6b5b50', moss: '#467346' }  // Ancient Ebony
-        ];
-
-        const foliagePalettes = [
-            { deep: '#1b5e20', mid: '#2e7d32', bright: '#00e676', blossom: '#ff80ab' }, // Emerald & Sakura
-            { deep: '#004d40', mid: '#00796b', bright: '#1de9b6', blossom: '#ffd54f' }, // Mystic Teal & Gold
-            { deep: '#33691e', mid: '#558b2f', bright: '#9ccc65', blossom: '#ff7043' }, // Forest Lime & Coral
-            { deep: '#1a472a', mid: '#2d6a4f', bright: '#52b788', blossom: '#80d8ff' }, // Deep Pine & Ice Blossom
-            { deep: '#4a2c11', mid: '#8d4004', bright: '#ff9100', blossom: '#ffea00' }, // Autumn Amber & Sun
-            { deep: '#2a1b47', mid: '#4a2c82', bright: '#b388ff', blossom: '#00e5ff' }  // Astral Violet & Cyan
-        ];
-
-        const bark = barkPalettes[Math.floor(rng() * barkPalettes.length)];
-        const foliage = foliagePalettes[Math.floor(rng() * foliagePalettes.length)];
-
-        const trunkLean = (rng() - 0.5) * 0.14;
-        const trunkCurve = (rng() - 0.5) * 0.22;
-        const spreadBase = 0.34 + rng() * 0.18;
-        const spreadVariance = 0.12 + rng() * 0.14;
-        const lengthDecay = 0.72 + rng() * 0.06;
-        const asymmetry = (rng() - 0.5) * 0.14;
-        const leafDensity = 0.8 + rng() * 0.5;
-        const leafSizeFactor = 0.85 + rng() * 0.35;
-        const hasBlossoms = rng() > 0.25;
+        const trunkLean = (rng() - 0.5) * 0.12;
+        const trunkCurve = (rng() - 0.5) * 0.2;
+        const spreadBase = (spec.spreadBias || 0.4) + (rng() - 0.5) * 0.08;
+        const spreadVariance = 0.11 + rng() * 0.12;
+        const lengthDecay = (spec.decayBias || 0.74) + (rng() - 0.5) * 0.04;
+        const asymmetry = (rng() - 0.5) * 0.12;
+        const leafDensity = 0.85 + rng() * 0.45;
+        const leafSizeFactor = 0.88 + rng() * 0.32;
+        const hasBlossoms = spec.id === 'sakura' || spec.id === 'astral' || spec.id === 'coral' || spec.id === 'jacaranda' || rng() > 0.3;
         const rootSpread = 0.85 + rng() * 0.4;
+        const bambooCulms = 3 + Math.floor(rng() * 3);
 
-        // Pre-generate deterministic branch variation table so every render is 100% consistent
         const branchGenes = [];
         for (let i = 0; i < 600; i++) {
             branchGenes.push({
@@ -2487,15 +3018,18 @@ document.addEventListener("DOMContentLoaded", function() {
                 lenR: rng(),
                 curve: (rng() - 0.5),
                 leafRot: rng() * Math.PI * 2,
-                blossom: rng() > 0.62,
+                blossom: rng() > 0.55,
                 phase: rng() * Math.PI * 2
             });
         }
 
         return {
             code: seedStr,
-            bark,
-            foliage,
+            treeIndex: treeIndex || 0,
+            speciesId: spec.id,
+            shape: spec.shape,
+            bark: spec.bark,
+            foliage: spec.foliage,
             trunkLean,
             trunkCurve,
             spreadBase,
@@ -2506,14 +3040,15 @@ document.addEventListener("DOMContentLoaded", function() {
             leafSizeFactor,
             hasBlossoms,
             rootSpread,
+            bambooCulms,
             branchGenes
         };
     }
 
     // State
     let currentCode = getActivePlayerCode();
-    let treeGenetics = buildTreeGenetics(currentCode);
     let treeState = loadLocalState(currentCode);
+    let treeGenetics = buildTreeGenetics(currentCode, treeState.treeIndex, treeState.species || 'oak');
     let displayGrowth = treeState.growth; // Smoothly interpolated visual growth (zero jumps!)
     let isTreeVisible = false;
     let menuPinned = false;
@@ -2521,9 +3056,104 @@ document.addEventListener("DOMContentLoaded", function() {
     let cloudSyncTimer = null;
     let lastTickTime = performance.now();
 
-    // Water droplets particles on canvas
-    const waterDroplets = [];
-    const sparkleParticles = [];
+    // Cross-tab & active-presence protection (no background growth, no double-counting)
+    const TAB_ID = window.__plixoTreeTabId || ('plixo_tab_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now());
+    window.__plixoTreeTabId = TAB_ID;
+    const LEADER_LOCK_KEY = 'plixo_tree_leader_lock_v1';
+    const LEADER_TTL_MS = 2200;
+    let lastActiveGrowthMs = 0;
+
+    function creditKeyFor(code) {
+        return code ? ('plixo_tree_last_credit_v1_' + code) : 'plixo_tree_last_credit_v1_guest';
+    }
+
+    function isUserActivelyInPlixo() {
+        if (window.top !== window.self) return false;
+        if (document.hidden) return false;
+        if (document.visibilityState !== 'visible') return false;
+        if (typeof document.hasFocus === 'function' && !document.hasFocus()) return false;
+        return true;
+    }
+
+    function releaseGrowthLockIfOwned() {
+        try {
+            const raw = localStorage.getItem(LEADER_LOCK_KEY);
+            if (!raw) return;
+            const lock = JSON.parse(raw);
+            if (lock && lock.owner === TAB_ID) {
+                localStorage.removeItem(LEADER_LOCK_KEY);
+            }
+        } catch (_) {}
+    }
+
+    function tryAcquireGrowthLeadership(now) {
+        if (!isUserActivelyInPlixo()) {
+            releaseGrowthLockIfOwned();
+            return false;
+        }
+        try {
+            const raw = localStorage.getItem(LEADER_LOCK_KEY);
+            if (raw) {
+                const lock = JSON.parse(raw);
+                if (lock && lock.owner && lock.owner !== TAB_ID && (now - Number(lock.heartbeat || 0)) < LEADER_TTL_MS) {
+                    return false;
+                }
+            }
+            localStorage.setItem(LEADER_LOCK_KEY, JSON.stringify({ owner: TAB_ID, heartbeat: now }));
+            return true;
+        } catch (_) {
+            return true;
+        }
+    }
+
+    function defaultMenuSlots() {
+        return {
+            home: null,
+            skin: null,
+            leaderboard: null,
+            contact: null,
+            info: null,
+            music: null
+        };
+    }
+
+    function normalizeCompletedTrees(list) {
+        if (!Array.isArray(list)) return [];
+        const seen = new Set();
+        const out = [];
+        list.forEach((item, idx) => {
+            if (!item || typeof item !== 'object') return;
+            const tIdx = Math.max(0, Math.floor(Number(item.treeIndex ?? idx) || 0));
+            const id = String(item.id || ('tree_' + tIdx));
+            if (seen.has(id)) return;
+            seen.add(id);
+            const sp = TREE_SPECIES[item.species] ? item.species : 'oak';
+            out.push({
+                id,
+                treeIndex: tIdx,
+                species: sp,
+                completedAt: Math.max(0, Number(item.completedAt) || 0)
+            });
+        });
+        out.sort((a, b) => a.treeIndex - b.treeIndex);
+        return out;
+    }
+
+    function normalizeMenuSlots(rawSlots, completedTrees) {
+        const slots = defaultMenuSlots();
+        const validIds = new Set((completedTrees || []).map(t => t.id));
+        const usedIds = new Set();
+        if (rawSlots && typeof rawSlots === 'object') {
+            MENU_SLOT_IDS.forEach(slotId => {
+                const val = rawSlots[slotId];
+                if (typeof val === 'string' && validIds.has(val) && !usedIds.has(val)) {
+                    slots[slotId] = val;
+                    usedIds.add(val);
+                }
+            });
+        }
+        return slots;
+    }
 
     function defaultState() {
         return {
@@ -2532,32 +3162,194 @@ document.addEventListener("DOMContentLoaded", function() {
             lastWatered: 0,
             plantedAt: 0,
             waterCount: 0,
+            treeIndex: 0,
+            species: null,
+            completionSeen: false,
+            completedTrees: [],
+            menuSlots: defaultMenuSlots(),
             updatedAt: 0
         };
     }
 
-    function normalizeState(raw) {
+    function normalizeState(raw, fallbackCode = currentCode) {
         if (!raw || typeof raw !== 'object') return defaultState();
+        const planted = !!raw.planted;
+        const growth = Math.max(0, Math.min(1, Number(raw.growth) || 0));
+        const treeIndex = Math.max(0, Math.floor(Number(raw.treeIndex) || 0));
+        let species = (raw.species && TREE_SPECIES[raw.species]) ? raw.species : null;
+        if (planted && !species) {
+            species = pickLegacySpecies(fallbackCode);
+        }
+        const completedTrees = normalizeCompletedTrees(raw.completedTrees);
+        if (planted && growth >= 1.0) {
+            const curId = 'tree_' + treeIndex;
+            if (!completedTrees.some(t => t.id === curId)) {
+                completedTrees.push({
+                    id: curId,
+                    treeIndex,
+                    species: species || 'oak',
+                    completedAt: Date.now()
+                });
+                completedTrees.sort((a, b) => a.treeIndex - b.treeIndex);
+            }
+        }
+        const menuSlots = normalizeMenuSlots(raw.menuSlots, completedTrees);
         return {
-            planted: !!raw.planted,
-            growth: Math.max(0, Math.min(1, Number(raw.growth) || 0)),
+            planted,
+            growth,
             lastWatered: Math.max(0, Number(raw.lastWatered) || 0),
             plantedAt: Math.max(0, Number(raw.plantedAt) || 0),
             waterCount: Math.max(0, Math.floor(Number(raw.waterCount) || 0)),
+            treeIndex,
+            species,
+            completionSeen: !!raw.completionSeen,
+            completedTrees,
+            menuSlots,
             updatedAt: Math.max(0, Number(raw.updatedAt) || 0)
         };
     }
 
+    function ensureTreeGeneticsSynced() {
+        const targetSpecies = treeState.species || 'oak';
+        if (treeGenetics.treeIndex !== treeState.treeIndex || treeGenetics.speciesId !== targetSpecies) {
+            treeGenetics = buildTreeGenetics(currentCode, treeState.treeIndex, targetSpecies);
+        }
+    }
+
+    function mergeFreshLocalState() {
+        try {
+            const raw = localStorage.getItem(storageKeyFor(currentCode));
+            if (!raw) return;
+            const latest = normalizeState(JSON.parse(raw), currentCode);
+            if (latest.treeIndex > treeState.treeIndex) {
+                treeState = latest;
+                displayGrowth = treeState.growth;
+                ensureTreeGeneticsSynced();
+                return;
+            }
+            if (latest.treeIndex === treeState.treeIndex) {
+                if (latest.planted) treeState.planted = true;
+                if (latest.species && !treeState.species) treeState.species = latest.species;
+                if (latest.growth > treeState.growth) treeState.growth = latest.growth;
+                if (latest.lastWatered > treeState.lastWatered) treeState.lastWatered = latest.lastWatered;
+                if (latest.waterCount > treeState.waterCount) treeState.waterCount = latest.waterCount;
+                if (latest.plantedAt && (!treeState.plantedAt || latest.plantedAt < treeState.plantedAt)) {
+                    treeState.plantedAt = latest.plantedAt;
+                }
+                if (latest.completionSeen) treeState.completionSeen = true;
+            }
+            if (latest.completedTrees.length > treeState.completedTrees.length) {
+                treeState.completedTrees = latest.completedTrees;
+            }
+            ensureTreeGeneticsSynced();
+        } catch (_) {}
+    }
+
+    function checkTreeCompletion() {
+        if (!treeState.planted || treeState.growth < 1.0) return false;
+        const curId = 'tree_' + (treeState.treeIndex || 0);
+        if (!treeState.completedTrees.some(t => t.id === curId)) {
+            treeState.completedTrees.push({
+                id: curId,
+                treeIndex: treeState.treeIndex || 0,
+                species: treeState.species || 'oak',
+                completedAt: Date.now()
+            });
+            treeState.completedTrees.sort((a, b) => a.treeIndex - b.treeIndex);
+            treeState.completionSeen = false;
+            saveState(true);
+            return true;
+        }
+        return false;
+    }
+
+    function creditActiveTreeGrowth() {
+        const now = Date.now();
+        if (!isUserActivelyInPlixo()) {
+            lastActiveGrowthMs = 0;
+            releaseGrowthLockIfOwned();
+            return false;
+        }
+
+        mergeFreshLocalState();
+        if (!treeState.planted || treeState.growth >= 1.0) {
+            lastActiveGrowthMs = now;
+            checkTreeCompletion();
+            return false;
+        }
+
+        if (!tryAcquireGrowthLeadership(now)) {
+            lastActiveGrowthMs = now;
+            return false;
+        }
+
+        if (lastActiveGrowthMs <= 0) {
+            lastActiveGrowthMs = now;
+            return false;
+        }
+
+        const localDt = Math.min(2.0, Math.max(0, (now - lastActiveGrowthMs) / 1000));
+        lastActiveGrowthMs = now;
+        if (localDt <= 0.001) return false;
+
+        const cKey = creditKeyFor(currentCode);
+        let safeDt = localDt;
+        try {
+            const lastGlobalCredit = Number(localStorage.getItem(cKey)) || 0;
+            if (lastGlobalCredit > 0) {
+                const globalDt = Math.max(0, (now - lastGlobalCredit) / 1000);
+                safeDt = Math.min(localDt, globalDt);
+            }
+            localStorage.setItem(cKey, String(now));
+        } catch (_) {}
+
+        if (safeDt <= 0.001) return false;
+
+        treeState.growth = Math.min(1.0, treeState.growth + PASSIVE_GROWTH_PER_SEC * safeDt);
+        if (treeState.growth >= 1.0) {
+            checkTreeCompletion();
+        }
+        return true;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (!isUserActivelyInPlixo()) {
+            lastActiveGrowthMs = 0;
+            releaseGrowthLockIfOwned();
+        } else {
+            lastActiveGrowthMs = Date.now();
+            mergeFreshLocalState();
+        }
+    });
+
+    window.addEventListener('blur', () => {
+        lastActiveGrowthMs = 0;
+        releaseGrowthLockIfOwned();
+    });
+
+    window.addEventListener('focus', () => {
+        if (isUserActivelyInPlixo()) {
+            lastActiveGrowthMs = Date.now();
+            mergeFreshLocalState();
+        }
+    });
+
+    window.addEventListener('pagehide', releaseGrowthLockIfOwned);
+    window.addEventListener('beforeunload', releaseGrowthLockIfOwned);
+
+    // Water droplets & particles on canvas
+    const waterDroplets = [];
+    const sparkleParticles = [];
+
     function loadLocalState(code) {
         try {
             const raw = localStorage.getItem(storageKeyFor(code));
-            if (raw) return normalizeState(JSON.parse(raw));
-            // If user just logged in with a 20-char code and has no cloud/code data yet, check if guest had progress
+            if (raw) return normalizeState(JSON.parse(raw), code);
             if (code) {
                 const guestRaw = localStorage.getItem(storageKeyFor(null));
                 if (guestRaw) {
-                    const guestParsed = normalizeState(JSON.parse(guestRaw));
-                    if (guestParsed.planted) return guestParsed;
+                    const guestParsed = normalizeState(JSON.parse(guestRaw), code);
+                    if (guestParsed.planted || guestParsed.completedTrees.length > 0) return guestParsed;
                 }
             }
         } catch (_) {}
@@ -2574,7 +3366,7 @@ document.addEventListener("DOMContentLoaded", function() {
             clearTimeout(cloudSyncTimer);
             cloudSyncTimer = setTimeout(() => {
                 syncTreeToFirebase(currentCode, treeState);
-            }, 400);
+            }, 350);
         }
     }
 
@@ -2587,6 +3379,47 @@ document.addEventListener("DOMContentLoaded", function() {
         return null;
     }
 
+    function mergeTreeStates(localSt, remoteSt, code) {
+        const loc = normalizeState(localSt, code);
+        const rem = normalizeState(remoteSt, code);
+
+        // Merge completedTrees union
+        const map = new Map();
+        rem.completedTrees.forEach(t => map.set(t.id, t));
+        loc.completedTrees.forEach(t => map.set(t.id, t));
+        const mergedCompleted = Array.from(map.values()).sort((a, b) => a.treeIndex - b.treeIndex);
+
+        let activeBase;
+        if (rem.treeIndex > loc.treeIndex) {
+            activeBase = rem;
+        } else if (loc.treeIndex > rem.treeIndex) {
+            activeBase = loc;
+        } else {
+            activeBase = {
+                planted: loc.planted || rem.planted,
+                growth: Math.max(loc.growth, rem.growth),
+                lastWatered: Math.max(loc.lastWatered, rem.lastWatered),
+                plantedAt: loc.plantedAt && rem.plantedAt
+                    ? Math.min(loc.plantedAt, rem.plantedAt)
+                    : (loc.plantedAt || rem.plantedAt),
+                waterCount: Math.max(loc.waterCount, rem.waterCount),
+                treeIndex: loc.treeIndex,
+                species: loc.species || rem.species,
+                completionSeen: loc.completionSeen || rem.completionSeen
+            };
+        }
+
+        const preferLocalSlots = loc.updatedAt >= rem.updatedAt;
+        const rawSlots = preferLocalSlots ? loc.menuSlots : rem.menuSlots;
+
+        return normalizeState({
+            ...activeBase,
+            completedTrees: mergedCompleted,
+            menuSlots: rawSlots,
+            updatedAt: Date.now()
+        }, code);
+    }
+
     async function syncTreeFromFirebase(code) {
         if (!code) return;
         const db = getFirebaseDb();
@@ -2595,25 +3428,14 @@ document.addEventListener("DOMContentLoaded", function() {
             const snap = await db.ref('plixo_users/' + code + '/tree_data').once('value');
             if (code !== currentCode) return;
             if (snap.exists()) {
-                const remote = normalizeState(snap.val());
-                // Merge taking the highest growth & most recent watering timestamp
-                const merged = {
-                    planted: treeState.planted || remote.planted,
-                    growth: Math.max(treeState.growth, remote.growth),
-                    lastWatered: Math.max(treeState.lastWatered, remote.lastWatered),
-                    plantedAt: treeState.plantedAt && remote.plantedAt
-                        ? Math.min(treeState.plantedAt, remote.plantedAt)
-                        : (treeState.plantedAt || remote.plantedAt),
-                    waterCount: Math.max(treeState.waterCount, remote.waterCount),
-                    updatedAt: Date.now()
-                };
+                const merged = mergeTreeStates(treeState, snap.val(), code);
                 treeState = merged;
+                displayGrowth = Math.max(displayGrowth, treeState.growth);
+                ensureTreeGeneticsSynced();
                 saveState(false);
-                if (merged.growth > remote.growth || (merged.planted && !remote.planted)) {
-                    syncTreeToFirebase(code, merged);
-                }
+                syncTreeToFirebase(code, merged);
                 refreshMenuUI();
-            } else if (treeState.planted) {
+            } else if (treeState.planted || treeState.completedTrees.length > 0) {
                 syncTreeToFirebase(code, treeState);
             }
         } catch (err) {
@@ -2627,17 +3449,8 @@ document.addEventListener("DOMContentLoaded", function() {
         if (!db) return;
         try {
             await db.ref('plixo_users/' + code + '/tree_data').transaction(current => {
-                const rem = normalizeState(current);
-                return {
-                    planted: rem.planted || stateObj.planted,
-                    growth: Math.max(rem.growth, stateObj.growth),
-                    lastWatered: Math.max(rem.lastWatered, stateObj.lastWatered),
-                    plantedAt: rem.plantedAt && stateObj.plantedAt
-                        ? Math.min(rem.plantedAt, stateObj.plantedAt)
-                        : (rem.plantedAt || stateObj.plantedAt),
-                    waterCount: Math.max(rem.waterCount, stateObj.waterCount),
-                    updatedAt: Date.now()
-                };
+                if (!current) return normalizeState(stateObj, code);
+                return mergeTreeStates(stateObj, current, code);
             });
         } catch (_) {}
     }
@@ -2647,9 +3460,11 @@ document.addEventListener("DOMContentLoaded", function() {
     const seedTrigger = document.getElementById('seed-btn-trigger');
     const seedLabel = document.getElementById('seed-btn-label');
     const seedSprout = document.getElementById('seed-icon-sprout');
+    const seedNotifyBadge = document.getElementById('seed-notify-badge');
     const seedDropdown = document.getElementById('seed-dropdown');
     const menuTitle = document.getElementById('seed-menu-title');
     const codeBadge = document.getElementById('seed-code-badge');
+    const speciesPill = document.getElementById('seed-species-pill');
     const stageNameEl = document.getElementById('seed-stage-name');
     const growthPctEl = document.getElementById('seed-growth-pct');
     const progressFillEl = document.getElementById('seed-progress-fill');
@@ -2659,6 +3474,17 @@ document.addEventListener("DOMContentLoaded", function() {
     const waterStatusBox = document.getElementById('seed-water-status');
     const waterStatusText = document.getElementById('seed-water-status-text');
     const toggleTreeBtn = document.getElementById('toggle-tree-view-btn');
+
+    // Expansion panel DOM references
+    const expansionPanel = document.getElementById('seed-expansion-panel');
+    const completeBanner = document.getElementById('seed-complete-banner');
+    const completeTitleEl = document.getElementById('seed-complete-title');
+    const completeSubEl = document.getElementById('seed-complete-sub');
+    const startNewTreeBtn = document.getElementById('start-new-tree-btn');
+    const collectionTitleEl = document.getElementById('seed-collection-title');
+    const slotsCountEl = document.getElementById('seed-slots-count');
+    const slotsOverviewEl = document.getElementById('seed-slots-overview');
+    const collectionListEl = document.getElementById('seed-collection-list');
 
     const treeStage = document.getElementById('plixo-tree-stage');
     const treeCanvas = document.getElementById('plixo-tree-canvas');
@@ -2685,7 +3511,6 @@ document.addEventListener("DOMContentLoaded", function() {
         }, 4200);
     }
 
-    // Subtle synthesized Web Audio water/plant chime (no external files required)
     function playOrganicChime(type) {
         try {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2724,11 +3549,19 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     // Menu hover & click interaction
+    function markCompletionSeenIfNeeded() {
+        if (treeState.planted && treeState.growth >= 1.0 && !treeState.completionSeen) {
+            treeState.completionSeen = true;
+            saveState(true);
+        }
+    }
+
     function openMenu() {
         clearTimeout(hoverCloseTimer);
         seedDropdown.classList.add('visible');
         widgetContainer.classList.add('menu-open');
-        refreshMenuUI();
+        markCompletionSeenIfNeeded();
+        refreshMenuUI(true);
     }
 
     function scheduleCloseMenu() {
@@ -2748,13 +3581,17 @@ document.addEventListener("DOMContentLoaded", function() {
     seedTrigger.addEventListener('click', (e) => {
         e.stopPropagation();
         if (!treeState.planted) {
+            const chosenSpecies = pickSpeciesForNewTree(currentCode, treeState.treeIndex || 0, null);
             treeState.planted = true;
             treeState.plantedAt = Date.now();
+            treeState.species = chosenSpecies;
             treeState.growth = Math.max(treeState.growth, 0.002);
+            treeState.completionSeen = false;
+            ensureTreeGeneticsSynced();
             saveState(true);
             playOrganicChime('plant');
             spawnSparkles(window.innerWidth / 2, window.innerHeight - 28, 16);
-            showToast(tt('toastPlanted'));
+            showToast(tt('toastPlanted').replace('{species}', getSpeciesDisplayName(chosenSpecies)));
             menuPinned = true;
             openMenu();
         } else {
@@ -2766,7 +3603,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 widgetContainer.classList.remove('menu-open');
             }
         }
-        refreshMenuUI();
+        refreshMenuUI(true);
     });
 
     seedDropdown.addEventListener('click', (e) => {
@@ -2781,6 +3618,34 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 
+    // Start a brand-new tree (with a different species) after completing 100%
+    if (startNewTreeBtn) {
+        startNewTreeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (treeState.growth < 1.0) return;
+            checkTreeCompletion();
+
+            const prevSpecies = treeState.species;
+            const nextIndex = (treeState.treeIndex || 0) + 1;
+            const nextSpecies = pickSpeciesForNewTree(currentCode, nextIndex, prevSpecies);
+
+            treeState.treeIndex = nextIndex;
+            treeState.species = nextSpecies;
+            treeState.planted = true;
+            treeState.plantedAt = Date.now();
+            treeState.growth = 0.002;
+            treeState.completionSeen = false;
+            displayGrowth = 0.002;
+
+            ensureTreeGeneticsSynced();
+            saveState(true);
+            playOrganicChime('plant');
+            spawnSparkles(window.innerWidth / 2, window.innerHeight - 28, 20);
+            showToast(tt('toastNewTree').replace('{species}', getSpeciesDisplayName(nextSpecies)));
+            refreshMenuUI(true);
+        });
+    }
+
     // Toggle between Tree View and Games View
     function setTreeView(visible) {
         isTreeVisible = !!visible;
@@ -2791,7 +3656,6 @@ document.addEventListener("DOMContentLoaded", function() {
         const snakeScore = document.getElementById('snake-score');
 
         if (isTreeVisible) {
-            // Ensure we are on the home tab so the stage is clearly visible
             const homePage = document.getElementById('page-home');
             if (homePage && !homePage.classList.contains('active') && typeof window.showPage === 'function') {
                 const homeBtn = document.querySelector('.navbar .nav-btn');
@@ -2821,7 +3685,6 @@ document.addEventListener("DOMContentLoaded", function() {
         setTreeView(!isTreeVisible);
     });
 
-    // Respect tab changes if user clicks Contact/Info/Music while Tree View was open
     const origShowPage = window.showPage;
     if (typeof origShowPage === 'function') {
         window.showPage = function(name, btn) {
@@ -2855,18 +3718,18 @@ document.addEventListener("DOMContentLoaded", function() {
 
         treeState.lastWatered = Date.now();
         treeState.waterCount = (treeState.waterCount || 0) + 1;
-        // Realistic gradual boost (displayGrowth eases smoothly toward treeState.growth, no jumps!)
         treeState.growth = Math.min(1.0, treeState.growth + WATER_GROWTH_BONUS);
+        checkTreeCompletion();
         saveState(true);
 
         playOrganicChime('water');
         spawnWaterSplash(dropX || window.innerWidth / 2, dropY || window.innerHeight - 60);
         showToast(tt('toastWatered'));
-        refreshMenuUI();
+        refreshMenuUI(true);
         return true;
     }
 
-    // Position the draggable water bucket right on top of the Music On/Off button
+    // Draggable Water Bucket on Music button
     let isDraggingBucket = false;
     let bucketOffsetX = 0;
     let bucketOffsetY = 0;
@@ -2880,14 +3743,12 @@ document.addEventListener("DOMContentLoaded", function() {
         if (musicToggle && musicPlayer && musicPlayer.style.display !== 'none') {
             const rect = musicToggle.getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) {
-                // Sit directly on the top-right corner of the Music On/Off button
                 waterBucket.style.left = Math.round(rect.right - 14) + 'px';
-                waterBucket.style.top = Math.round(rect.top - 36) + 'px';
+                waterBucket.style.top = Math.round(rect.top - 16) + 'px';
                 waterBucket.style.bottom = 'auto';
                 return;
             }
         }
-        // Fallback position if music player is hidden (0 songs selected)
         waterBucket.style.left = '22px';
         waterBucket.style.top = Math.round(window.innerHeight - 122) + 'px';
         waterBucket.style.bottom = 'auto';
@@ -2904,7 +3765,6 @@ document.addEventListener("DOMContentLoaded", function() {
         dropzoneHint.textContent = tt('dropHint');
         dropzoneHint.classList.add('visible');
 
-        // Temporarily show the tree stage while dragging so the player can aim right at their tree!
         if (!isTreeVisible) {
             previewOpenedByDrag = true;
             treeStage.classList.add('active');
@@ -2929,7 +3789,6 @@ document.addEventListener("DOMContentLoaded", function() {
         waterBucket.classList.add('returning');
         dropzoneHint.classList.remove('visible');
 
-        // Check if released near the bottom of the screen (where the tree grows) or near the center tree trunk
         const nearBottom = clientY >= window.innerHeight - 240;
         const nearCenterTree = Math.abs(clientX - window.innerWidth / 2) <= 220 && clientY >= window.innerHeight * 0.42;
 
@@ -2983,6 +3842,305 @@ document.addEventListener("DOMContentLoaded", function() {
         endBucketDrag(touch.clientX, touch.clientY);
     });
 
+    // ---- MINIATURE TREES ON THE 6 MENU BUTTONS ----
+    function getNavbarSlotButtons() {
+        const nav = document.querySelector('.navbar');
+        if (!nav) return {};
+        return {
+            home: nav.querySelector('button[onclick*="\'home\'"]'),
+            skin: document.getElementById('nav-skin'),
+            leaderboard: document.getElementById('nav-leaderboard'),
+            contact: nav.querySelector('button[onclick*="\'contact\'"]'),
+            info: nav.querySelector('button[onclick*="\'info\'"]'),
+            music: document.getElementById('plixo-music-nav')
+        };
+    }
+
+    function drawMiniatureTreeCanvas(canvas, treeRecord) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const spec = getSpeciesInfo(treeRecord.species);
+        const gen = buildTreeGenetics(currentCode, treeRecord.treeIndex, spec.id);
+        const cx = w / 2;
+
+        // Soil base resting on menu button top border
+        ctx.fillStyle = spec.id === 'christmas' ? '#cfd8dc' : '#2c1d13';
+        ctx.beginPath();
+        ctx.ellipse(cx, h - 2, 12, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (spec.shape === 'conifer' || spec.shape === 'christmas') {
+            ctx.fillStyle = spec.bark.trunk;
+            ctx.fillRect(cx - 2, h - 10, 4, 8);
+
+            const tiers = [
+                { yTop: h - 37, yBot: h - 23, halfW: 8 },
+                { yTop: h - 30, yBot: h - 15, halfW: 12 },
+                { yTop: h - 22, yBot: h - 7,  halfW: 16 }
+            ];
+            tiers.forEach((t, idx) => {
+                ctx.fillStyle = idx % 2 === 0 ? spec.foliage.mid : spec.foliage.deep;
+                ctx.beginPath();
+                ctx.moveTo(cx, t.yTop);
+                ctx.lineTo(cx - t.halfW, t.yBot);
+                ctx.lineTo(cx + t.halfW, t.yBot);
+                ctx.closePath();
+                ctx.fill();
+            });
+
+            if (spec.shape === 'christmas') {
+                // Golden star topper
+                ctx.fillStyle = '#ffd700';
+                ctx.beginPath();
+                ctx.arc(cx, h - 39, 2.7, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Ornaments
+                const ornaments = [
+                    { x: cx - 4, y: h - 25, c: '#ff1744' },
+                    { x: cx + 5, y: h - 22, c: '#00e5ff' },
+                    { x: cx - 6, y: h - 14, c: '#ffea00' },
+                    { x: cx + 4, y: h - 12, c: '#ff4081' },
+                    { x: cx,     y: h - 18, c: '#ffffff' }
+                ];
+                ornaments.forEach(o => {
+                    ctx.fillStyle = o.c;
+                    ctx.beginPath();
+                    ctx.arc(o.x, o.y, 1.5, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+            return;
+        }
+
+        if (spec.shape === 'bamboo') {
+            const offsets = [-6, 0, 6];
+            offsets.forEach((ox, idx) => {
+                const topY = h - (28 + (idx % 2) * 7);
+                ctx.strokeStyle = idx === 1 ? spec.bark.mid : spec.bark.trunk;
+                ctx.lineWidth = 2.4;
+                ctx.beginPath();
+                ctx.moveTo(cx + ox, h - 3);
+                ctx.lineTo(cx + ox * 1.15, topY);
+                ctx.stroke();
+
+                ctx.fillStyle = spec.foliage.bright;
+                ctx.beginPath();
+                ctx.ellipse(cx + ox * 1.15 - 3, topY + 2, 3.2, 1.4, -0.4, 0, Math.PI * 2);
+                ctx.ellipse(cx + ox * 1.15 + 3, topY + 1, 3.2, 1.4, 0.4, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            return;
+        }
+
+        let cursor = 0;
+        function drawMiniBranch(x, y, len, angle, depth, thick) {
+            if (depth > 4 || len < 1.5) return;
+            const gene = gen.branchGenes[cursor++ % gen.branchGenes.length];
+            const endX = x + Math.sin(angle) * len;
+            const endY = y - Math.cos(angle) * len;
+
+            ctx.strokeStyle = depth <= 1 ? spec.bark.trunk : spec.bark.mid;
+            ctx.lineWidth = thick;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(endX, endY);
+            ctx.stroke();
+
+            if (depth >= 2) {
+                ctx.fillStyle = depth === 4 ? spec.foliage.bright : spec.foliage.mid;
+                ctx.beginPath();
+                ctx.arc(endX, endY, depth === 4 ? 3.2 : 2.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (spec.shape === 'weeping' && depth === 4) {
+                    ctx.strokeStyle = spec.foliage.bright;
+                    ctx.lineWidth = 0.9;
+                    ctx.beginPath();
+                    ctx.moveTo(endX, endY);
+                    ctx.lineTo(endX, endY + 6.5);
+                    ctx.stroke();
+                }
+            }
+
+            const spread = 0.42 + (gene.angL - 0.5) * 0.16;
+            drawMiniBranch(endX, endY, len * 0.74, angle - spread, depth + 1, thick * 0.68);
+            drawMiniBranch(endX, endY, len * 0.74, angle + spread, depth + 1, thick * 0.68);
+        }
+
+        drawMiniBranch(cx, h - 3, 12.5, gen.trunkLean * 0.6, 0, 3.2);
+    }
+
+    function renderMenuSlotTrees() {
+        const buttons = getNavbarSlotButtons();
+        MENU_SLOT_IDS.forEach(slotId => {
+            const btn = buttons[slotId];
+            if (!btn) return;
+            const assignedId = treeState.menuSlots ? treeState.menuSlots[slotId] : null;
+            const record = assignedId
+                ? treeState.completedTrees.find(t => t.id === assignedId)
+                : null;
+
+            let badge = btn.querySelector('.nav-mini-tree-badge');
+            if (!record) {
+                if (badge) badge.remove();
+                return;
+            }
+            if (!badge) {
+                badge = document.createElement('canvas');
+                badge.className = 'nav-mini-tree-badge';
+                badge.width = 44;
+                badge.height = 46;
+                btn.appendChild(badge);
+            }
+            const renderSig = record.id + ':' + record.species + ':' + (currentCode || 'guest');
+            if (badge.dataset.renderSig !== renderSig) {
+                drawMiniatureTreeCanvas(badge, record);
+                badge.dataset.renderSig = renderSig;
+            }
+        });
+    }
+
+    window.renderMenuSlotTrees = renderMenuSlotTrees;
+
+    const navbarEl = document.querySelector('.navbar');
+    if (navbarEl && typeof MutationObserver !== 'undefined') {
+        const navObserver = new MutationObserver(() => {
+            renderMenuSlotTrees();
+        });
+        navObserver.observe(navbarEl, { childList: true, subtree: true });
+    }
+
+    function assignTreeToMenuSlot(treeId, targetSlot) {
+        MENU_SLOT_IDS.forEach(slotId => {
+            if (treeState.menuSlots[slotId] === treeId) {
+                treeState.menuSlots[slotId] = null;
+            }
+        });
+        if (targetSlot && MENU_SLOT_IDS.includes(targetSlot)) {
+            treeState.menuSlots[targetSlot] = treeId;
+        }
+        saveState(true);
+        renderMenuSlotTrees();
+        refreshMenuUI(true);
+    }
+
+    let lastRenderedCollectionSig = '';
+    function renderCollectionExpansionUI(forceRebuild = false) {
+        if (!expansionPanel) return;
+        const hasCompleted = treeState.completedTrees.length > 0;
+        const isCurrentFull = treeState.planted && treeState.growth >= 1.0;
+
+        if (!hasCompleted && !isCurrentFull) {
+            expansionPanel.style.display = 'none';
+            return;
+        }
+        expansionPanel.style.display = 'block';
+
+        if (completeBanner) {
+            completeBanner.style.display = isCurrentFull ? 'block' : 'none';
+            if (completeTitleEl) completeTitleEl.textContent = tt('completeTitle');
+            if (completeSubEl) completeSubEl.textContent = tt('completeSub');
+            if (startNewTreeBtn) startNewTreeBtn.textContent = tt('startNewTreeBtn');
+        }
+
+        if (collectionTitleEl) collectionTitleEl.textContent = tt('collectionTitle');
+
+        const filledCount = MENU_SLOT_IDS.filter(s => !!treeState.menuSlots[s]).length;
+        if (slotsCountEl) slotsCountEl.textContent = filledCount + '/6';
+
+        const lang = localStorage.getItem('app_lang') || 'nl';
+        const sig = JSON.stringify({
+            lang,
+            code: currentCode,
+            trees: treeState.completedTrees,
+            slots: treeState.menuSlots
+        });
+
+        if (!forceRebuild && sig === lastRenderedCollectionSig) return;
+        lastRenderedCollectionSig = sig;
+
+        const slotLabels = tt('slotNames') || {};
+
+        // 6-slot visual overview pills
+        if (slotsOverviewEl) {
+            slotsOverviewEl.innerHTML = '';
+            MENU_SLOT_IDS.forEach(slotId => {
+                const chip = document.createElement('div');
+                const assignedId = treeState.menuSlots[slotId];
+                const rec = assignedId ? treeState.completedTrees.find(t => t.id === assignedId) : null;
+                chip.className = 'seed-slot-chip' + (rec ? ' filled' : '');
+                const label = slotLabels[slotId] || slotId;
+                chip.textContent = rec ? (getSpeciesInfo(rec.species).icon + ' ' + label) : ('· ' + label);
+                chip.title = rec ? (label + ': ' + getSpeciesDisplayName(rec.species)) : label;
+                slotsOverviewEl.appendChild(chip);
+            });
+        }
+
+        // Completed trees cards with miniature canvas + menu slot selector
+        if (collectionListEl) {
+            collectionListEl.innerHTML = '';
+            treeState.completedTrees.forEach(rec => {
+                const card = document.createElement('div');
+                card.className = 'seed-tree-card';
+
+                const thumb = document.createElement('canvas');
+                thumb.className = 'seed-tree-thumb';
+                thumb.width = 42;
+                thumb.height = 46;
+                drawMiniatureTreeCanvas(thumb, rec);
+
+                const meta = document.createElement('div');
+                meta.className = 'seed-tree-meta';
+
+                const nameEl = document.createElement('div');
+                nameEl.className = 'seed-tree-name';
+                const spInfo = getSpeciesInfo(rec.species);
+                nameEl.textContent = spInfo.icon + ' ' + getSpeciesDisplayName(rec.species);
+
+                const subEl = document.createElement('div');
+                subEl.className = 'seed-tree-sub';
+                subEl.textContent = tt('treeNumberLabel').replace('{n}', String(rec.treeIndex + 1));
+
+                const select = document.createElement('select');
+                select.className = 'seed-slot-select';
+
+                const noneOpt = document.createElement('option');
+                noneOpt.value = '';
+                noneOpt.textContent = tt('noSlotOption');
+                select.appendChild(noneOpt);
+
+                const currentSlot = MENU_SLOT_IDS.find(s => treeState.menuSlots[s] === rec.id) || '';
+                MENU_SLOT_IDS.forEach(slotId => {
+                    const opt = document.createElement('option');
+                    opt.value = slotId;
+                    const occupantId = treeState.menuSlots[slotId];
+                    const occupant = occupantId && occupantId !== rec.id
+                        ? treeState.completedTrees.find(t => t.id === occupantId)
+                        : null;
+                    const slotText = slotLabels[slotId] || slotId;
+                    opt.textContent = occupant
+                        ? `${slotText} (${getSpeciesInfo(occupant.species).icon})`
+                        : slotText;
+                    select.appendChild(opt);
+                });
+                select.value = currentSlot;
+
+                select.addEventListener('change', () => {
+                    assignTreeToMenuSlot(rec.id, select.value);
+                });
+
+                meta.append(nameEl, subEl, select);
+                card.append(thumb, meta);
+                collectionListEl.appendChild(card);
+            });
+        }
+    }
+
     // Update UI & Translations
     function getStageLabel(g) {
         if (!treeState.planted) return tt('clickToStart');
@@ -2994,9 +4152,18 @@ document.addEventListener("DOMContentLoaded", function() {
         return tt('stage5');
     }
 
-    function refreshMenuUI() {
+    function refreshMenuUI(forceCollectionRebuild = false) {
+        checkTreeCompletion();
+        ensureTreeGeneticsSynced();
+
         const g = displayGrowth;
         const pct = (g * 100).toFixed(3);
+
+        // Show red '1' notification badge when tree reaches 100% until player opens the menu
+        if (seedNotifyBadge) {
+            const showRedOne = treeState.planted && treeState.growth >= 1.0 && !treeState.completionSeen;
+            seedNotifyBadge.classList.toggle('visible', showRedOne);
+        }
 
         if (treeState.planted) {
             widgetContainer.classList.add('planted');
@@ -3004,20 +4171,28 @@ document.addEventListener("DOMContentLoaded", function() {
             seedSprout.style.display = 'block';
             seedLabel.textContent = tt('treeBtn');
             menuTitle.textContent = tt('plantedTitle');
+            if (speciesPill) {
+                const sp = getSpeciesInfo(treeState.species);
+                speciesPill.style.display = 'inline-flex';
+                speciesPill.textContent = `${sp.icon} ${tt('speciesLabel')}: ${getSpeciesDisplayName(sp.id)}`;
+            }
         } else {
             widgetContainer.classList.remove('planted');
             seedTrigger.classList.add('unplanted');
             seedSprout.style.display = 'none';
             seedLabel.textContent = tt('seedBtn');
             menuTitle.textContent = tt('unplantedTitle');
+            if (speciesPill) {
+                speciesPill.style.display = 'none';
+            }
         }
 
         if (currentCode) {
             codeBadge.textContent = currentCode.slice(0, 4) + '…' + currentCode.slice(-4);
-            codeBadge.title = '20-cijferige code: ' + currentCode;
+            codeBadge.title = tt('codeBadgeTitle') + currentCode;
         } else {
             codeBadge.textContent = tt('guestBadge');
-            codeBadge.title = 'Log in bij Leaderboard om je boom aan je 20-cijferige code te koppelen';
+            codeBadge.title = tt('guestBadgeTitle');
         }
 
         stageNameEl.textContent = getStageLabel(g);
@@ -3028,7 +4203,8 @@ document.addEventListener("DOMContentLoaded", function() {
         tipPresenceEl.innerHTML = tt('tipPresence');
         tipWaterEl.innerHTML = tt('tipWater');
 
-        hudTitleEl.textContent = tt('hudTitle') + ' (' + pct + '%)';
+        const spName = treeState.planted ? (' · ' + getSpeciesDisplayName(treeState.species)) : '';
+        hudTitleEl.textContent = tt('hudTitle') + spName + ' (' + pct + '%)';
         hudDescEl.textContent = tt('hudDesc');
 
         const remaining = getWaterCooldownRemainingMs();
@@ -3062,9 +4238,12 @@ document.addEventListener("DOMContentLoaded", function() {
             toggleTreeBtn.textContent = tt('showTree');
             toggleTreeBtn.classList.remove('showing-tree');
         }
+
+        renderCollectionExpansionUI(forceCollectionRebuild);
+        renderMenuSlotTrees();
     }
 
-    // Particle helpers for planting & watering
+    // Particle helpers
     function spawnWaterSplash(x, y) {
         const cx = window.innerWidth / 2;
         const targetX = Math.abs(x - cx) < 260 ? x : cx;
@@ -3093,7 +4272,6 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
 
-    // Smooth mathematical easing (ensures zero abrupt jumps at any stage)
     function smoothstep(t) {
         const x = Math.max(0, Math.min(1, t));
         return x * x * (3 - 2 * x);
@@ -3123,17 +4301,190 @@ document.addEventListener("DOMContentLoaded", function() {
     });
     resizeTreeCanvas();
 
+    // Specialized full-screen renderers for Conifer / Christmas Tree & Bamboo
+    function drawConiferOrChristmasTree(ctx, cx, bottomY, maxTreeHeight, g, gen, timeSec, isChristmas) {
+        const heightFactor = Math.pow(g, 0.78);
+        const totalH = (26 + heightFactor * (maxTreeHeight * 0.92)) * smoothstep(g / 0.02);
+        const baseHalfW = (14 + heightFactor * Math.min(maxTreeHeight * 0.42, 210)) * smoothstep(g / 0.04);
+        const trunkW = 3 + Math.pow(g, 0.85) * 26;
+        const trunkH = totalH * 0.28;
+
+        // Trunk
+        const woodMaturity = smoothstep((g - 0.02) / 0.2);
+        ctx.fillStyle = lerpColor('#55b85c', gen.bark.trunk, woodMaturity);
+        ctx.beginPath();
+        ctx.moveTo(cx - trunkW * 0.65, bottomY);
+        ctx.lineTo(cx - trunkW * 0.35, bottomY - trunkH);
+        ctx.lineTo(cx + trunkW * 0.35, bottomY - trunkH);
+        ctx.lineTo(cx + trunkW * 0.65, bottomY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Layered pine boughs
+        const tierCount = 7;
+        for (let i = 0; i < tierCount; i++) {
+            const tierStart = 0.04 + i * 0.075;
+            const tierGrow = smoothstep((g - tierStart) / 0.22);
+            if (tierGrow <= 0.01) continue;
+
+            const frac = i / (tierCount - 1); // 0 = bottom tier, 1 = top tier
+            const tierBaseY = bottomY - trunkH * 0.65 - frac * (totalH * 0.74);
+            const tierTipY = tierBaseY - (totalH * (0.24 - frac * 0.06)) * tierGrow;
+            const tierSpan = baseHalfW * (1 - frac * 0.68) * tierGrow;
+            const sway = Math.sin(timeSec * 1.2 + i * 0.7) * (1.2 + frac * 2.5) * tierGrow;
+
+            ctx.fillStyle = i % 2 === 0 ? gen.foliage.deep : gen.foliage.mid;
+            ctx.beginPath();
+            ctx.moveTo(cx + sway, tierTipY);
+            ctx.quadraticCurveTo(cx - tierSpan * 0.55, (tierTipY + tierBaseY) * 0.55, cx - tierSpan + sway * 0.5, tierBaseY);
+            ctx.quadraticCurveTo(cx, tierBaseY + 8 * tierGrow, cx + tierSpan + sway * 0.5, tierBaseY);
+            ctx.quadraticCurveTo(cx + tierSpan * 0.55, (tierTipY + tierBaseY) * 0.55, cx + sway, tierTipY);
+            ctx.closePath();
+            ctx.fill();
+
+            // Bright pine needle highlight rim
+            ctx.strokeStyle = gen.foliage.bright;
+            ctx.lineWidth = 1.2;
+            ctx.globalAlpha = 0.45;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+
+            // Christmas ornaments & twinkling lights on each tier
+            if (isChristmas && g > 0.42) {
+                const decoGrow = smoothstep((g - 0.42) / 0.25) * tierGrow;
+                if (decoGrow > 0.02) {
+                    const ornamentColors = ['#ff1744', '#ffd700', '#00e5ff', '#ff4081', '#ffffff'];
+                    const count = Math.max(2, 5 - Math.floor(frac * 3));
+                    for (let k = 0; k < count; k++) {
+                        const t = count === 1 ? 0.5 : k / (count - 1);
+                        const ox = cx - tierSpan * 0.68 + t * (tierSpan * 1.36) + sway * 0.6;
+                        const oy = tierBaseY - 4 - Math.sin(t * Math.PI) * 6;
+                        const col = ornamentColors[(i * 3 + k) % ornamentColors.length];
+                        const pulse = 0.72 + 0.28 * Math.sin(timeSec * 3.2 + i + k * 1.7);
+
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.arc(ox, oy, 4.4 * decoGrow, 0, Math.PI * 2);
+                        ctx.fillStyle = col;
+                        ctx.shadowColor = col;
+                        ctx.shadowBlur = 10 * decoGrow * pulse;
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+            }
+        }
+
+        // Golden 5-pointed star on top of the Christmas tree
+        if (isChristmas && g > 0.7) {
+            const starGrow = smoothstep((g - 0.7) / 0.22);
+            const peakY = bottomY - trunkH * 0.65 - (totalH * 0.74) - (totalH * 0.18) - 10;
+            const peakX = cx + Math.sin(timeSec * 1.2 + 4.2) * 3.5;
+            drawGoldenStar(ctx, peakX, peakY, 15 * starGrow, 6.5 * starGrow, timeSec);
+        }
+    }
+
+    function drawGoldenStar(ctx, x, y, outerR, innerR, timeSec) {
+        if (outerR < 1) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(Math.sin(timeSec * 1.4) * 0.08);
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+            const r = i % 2 === 0 ? outerR : innerR;
+            const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+            const px = Math.cos(ang) * r;
+            const py = Math.sin(ang) * r;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = '#ffe57f';
+        ctx.shadowColor = '#ffd700';
+        ctx.shadowBlur = 18;
+        ctx.fill();
+        ctx.strokeStyle = '#ffab00';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawBambooGrove(ctx, cx, bottomY, maxTreeHeight, g, gen, timeSec) {
+        const culmCount = gen.bambooCulms || 4;
+        const heightFactor = Math.pow(g, 0.78);
+        const baseMaxH = (24 + heightFactor * (maxTreeHeight * 0.94)) * smoothstep(g / 0.02);
+
+        for (let c = 0; c < culmCount; c++) {
+            const norm = culmCount === 1 ? 0 : (c / (culmCount - 1) - 0.5);
+            const offsetX = norm * (65 + heightFactor * 90);
+            const heightScale = 0.78 + ((c * 37) % 25) / 100;
+            const culmH = baseMaxH * heightScale;
+            const thick = (2.2 + heightFactor * 11) * (0.85 + (c % 2) * 0.2);
+            const lean = norm * 0.14 + Math.sin(timeSec * 1.1 + c) * 0.025 * smoothstep(g / 0.15);
+
+            const segments = 7;
+            let curX = cx + offsetX;
+            let curY = bottomY;
+            const segLen = culmH / segments;
+
+            for (let s = 0; s < segments; s++) {
+                const segStart = s * 0.09;
+                const segGrow = smoothstep((g - segStart) / 0.22);
+                if (segGrow <= 0.01) break;
+
+                const segAngle = lean * (1 + s * 0.12);
+                const nextX = curX + Math.sin(segAngle) * segLen * segGrow;
+                const nextY = curY - Math.cos(segAngle) * segLen * segGrow;
+
+                ctx.strokeStyle = s % 2 === 0 ? gen.bark.trunk : gen.bark.mid;
+                ctx.lineWidth = thick * (1 - s * 0.06);
+                ctx.lineCap = 'butt';
+                ctx.beginPath();
+                ctx.moveTo(curX, curY);
+                ctx.lineTo(nextX, nextY);
+                ctx.stroke();
+
+                // Bamboo node ring
+                ctx.strokeStyle = gen.bark.light;
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(nextX - thick * 0.6, nextY);
+                ctx.lineTo(nextX + thick * 0.6, nextY);
+                ctx.stroke();
+
+                // Bamboo leaf sprays on upper nodes
+                if (s >= 2 && g > 0.18) {
+                    const leafGrow = smoothstep((g - 0.18 - s * 0.05) / 0.2) * segGrow;
+                    if (leafGrow > 0.02) {
+                        const side = (s + c) % 2 === 0 ? 1 : -1;
+                        for (let k = -1; k <= 1; k++) {
+                            drawSingleLeaf(
+                                ctx,
+                                nextX,
+                                nextY,
+                                side * (0.9 + k * 0.28),
+                                (20 + s * 2) * leafGrow,
+                                4.2 * leafGrow,
+                                k === 0 ? gen.foliage.bright : gen.foliage.mid,
+                                gen.foliage.bright
+                            );
+                        }
+                    }
+                }
+
+                curX = nextX;
+                curY = nextY;
+            }
+        }
+    }
+
     // Render continuous, realistic growth from the bottom of the screen
     function renderTreeFrame(nowMs) {
         const dt = Math.min(0.25, (nowMs - lastTickTime) / 1000);
         lastTickTime = nowMs;
 
-        // 1. Continuous passive growth while present in Plixo-Arcade
-        if (treeState.planted && treeState.growth < 1.0 && !document.hidden) {
-            treeState.growth = Math.min(1.0, treeState.growth + PASSIVE_GROWTH_PER_SEC * dt);
-        }
+        creditActiveTreeGrowth();
 
-        // 2. Smoothly glide displayGrowth toward treeState.growth (eliminates any jump even after watering)
         if (displayGrowth < treeState.growth) {
             const diff = treeState.growth - displayGrowth;
             displayGrowth += Math.min(diff, Math.max(diff * dt * 1.4, 0.00002 * dt));
@@ -3141,7 +4492,6 @@ document.addEventListener("DOMContentLoaded", function() {
             displayGrowth = treeState.growth;
         }
 
-        // 3. Draw only when tree stage is active
         if (treeStage.classList.contains('active')) {
             const w = window.innerWidth;
             const h = window.innerHeight;
@@ -3154,8 +4504,13 @@ document.addEventListener("DOMContentLoaded", function() {
 
             // Soft atmospheric ground glow at the bottom of the screen
             const groundGrad = treeCtx.createRadialGradient(cx, h, 10, cx, h, Math.min(w * 0.45, 420));
-            groundGrad.addColorStop(0, 'rgba(0, 255, 136, 0.12)');
-            groundGrad.addColorStop(0.6, 'rgba(46, 125, 50, 0.05)');
+            if (gen.speciesId === 'christmas') {
+                groundGrad.addColorStop(0, 'rgba(255, 215, 0, 0.14)');
+                groundGrad.addColorStop(0.6, 'rgba(20, 90, 50, 0.08)');
+            } else {
+                groundGrad.addColorStop(0, 'rgba(0, 255, 136, 0.12)');
+                groundGrad.addColorStop(0.6, 'rgba(46, 125, 50, 0.05)');
+            }
             groundGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
             treeCtx.fillStyle = groundGrad;
             treeCtx.fillRect(0, h - 260, w, 260);
@@ -3164,24 +4519,21 @@ document.addEventListener("DOMContentLoaded", function() {
             const moundWidth = 110 + smoothstep(g * 2.5) * 160;
             const moundHeight = 14 + smoothstep(g * 2) * 16;
 
-            // Underground soil cross-section strip right along bottom edge
-            treeCtx.fillStyle = '#1b120c';
+            treeCtx.fillStyle = gen.speciesId === 'christmas' ? '#263238' : '#1b120c';
             treeCtx.beginPath();
             treeCtx.moveTo(cx - moundWidth, h);
             treeCtx.quadraticCurveTo(cx, h - moundHeight * 1.65, cx + moundWidth, h);
             treeCtx.closePath();
             treeCtx.fill();
 
-            // Rich topsoil rim
-            treeCtx.strokeStyle = '#4e342e';
+            treeCtx.strokeStyle = gen.speciesId === 'christmas' ? '#eceff1' : '#4e342e';
             treeCtx.lineWidth = 2.5;
             treeCtx.beginPath();
             treeCtx.moveTo(cx - moundWidth * 0.92, h - 1);
             treeCtx.quadraticCurveTo(cx, h - moundHeight * 1.55, cx + moundWidth * 0.92, h - 1);
             treeCtx.stroke();
 
-            // Subtle grass/moss blades along the soil mound once planted
-            if (treeState.planted) {
+            if (treeState.planted && gen.speciesId !== 'christmas') {
                 const mossAmt = smoothstep((g - 0.01) / 0.25);
                 if (mossAmt > 0.01) {
                     treeCtx.strokeStyle = gen.bark.moss;
@@ -3200,148 +4552,174 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
             }
 
-            // Unplanted state: show the resting seed nestled on the soil at the bottom
             if (!treeState.planted || g <= 0.0005) {
                 drawRestingSeed(treeCtx, cx, h - moundHeight * 0.75, 1.0);
             } else {
-                // Phase A (0.000 -> 0.045): Seed splits in soil, roots reach down, tender shoot pushes up
                 const seedFade = 1 - smoothstep((g - 0.018) / 0.03);
                 if (seedFade > 0.01) {
                     drawRestingSeed(treeCtx, cx, h - moundHeight * 0.62, seedFade);
                 }
 
-                // Roots subtly spreading into the soil mound
-                const rootProgress = smoothstep(g / 0.35);
-                if (rootProgress > 0.01) {
-                    drawRoots(treeCtx, cx, h - 2, rootProgress, gen);
-                }
-
-                // Phase B (0.005 -> 1.000): Continuous organic stem -> trunk -> branches -> twigs -> leaves -> blossoms
                 const maxTreeHeight = Math.min(h * 0.72, 540);
-                // Smooth curve for overall height so early seedling growth is clearly visible yet never jumps
-                const heightFactor = Math.pow(g, 0.78);
-                const mainTrunkLen = (18 + heightFactor * (maxTreeHeight * 0.34)) * smoothstep(g / 0.025);
-                const baseThickness = 1.6 + Math.pow(g, 0.85) * 24;
 
-                let geneCursor = 0;
-
-                function drawBranch(x, y, len, angle, depth, maxDepth, thickness, levelGrowth) {
-                    if (levelGrowth <= 0.002 || len < 0.8 || thickness < 0.25) return;
-
-                    const actualLen = len * levelGrowth;
-                    const actualThick = Math.max(0.4, thickness * (0.25 + 0.75 * levelGrowth));
-
-                    const gene = gen.branchGenes[geneCursor++ % gen.branchGenes.length];
-                    const windSway = Math.sin(timeSec * 1.15 + gene.phase + depth * 0.7) * (0.008 + depth * 0.006) * smoothstep(g / 0.15);
-                    const finalAngle = angle + windSway;
-
-                    // Curved organic segment using quadratic Bezier
-                    const ctrlAngle = finalAngle + gene.curve * 0.24;
-                    const ctrlX = x + Math.sin(ctrlAngle) * (actualLen * 0.52);
-                    const ctrlY = y - Math.cos(ctrlAngle) * (actualLen * 0.52);
-                    const endX = x + Math.sin(finalAngle) * actualLen;
-                    const endY = y - Math.cos(finalAngle) * actualLen;
-
-                    // Smooth bark color transition from tender green sprout to mature textured wood
-                    const woodMaturity = smoothstep((g - 0.03 - depth * 0.02) / 0.22);
-                    const sproutGreen = '#55b85c';
-                    const woodColor = depth <= 1 ? gen.bark.trunk : (depth <= 3 ? gen.bark.mid : gen.bark.light);
-                    treeCtx.strokeStyle = lerpColor(sproutGreen, woodColor, woodMaturity);
-                    treeCtx.lineWidth = actualThick;
-                    treeCtx.lineCap = 'round';
-
-                    treeCtx.beginPath();
-                    treeCtx.moveTo(x, y);
-                    treeCtx.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
-                    treeCtx.stroke();
-
-                    // Early embryonic cotyledon leaves when tree is a tiny seedling (g between 0.015 and 0.22)
-                    if (depth === 0) {
-                        const cotyGrow = smoothstep((g - 0.015) / 0.045) * (1 - smoothstep((g - 0.16) / 0.08));
-                        if (cotyGrow > 0.01) {
-                            const cotyY = y - actualLen * 0.78;
-                            drawSingleLeaf(treeCtx, cx - 2, cotyY, -0.85, 11 * cotyGrow, 5.5 * cotyGrow, '#66bb6a', '#a5d6a7');
-                            drawSingleLeaf(treeCtx, cx + 2, cotyY, 0.85, 11 * cotyGrow, 5.5 * cotyGrow, '#66bb6a', '#a5d6a7');
-                        }
+                if (gen.shape === 'conifer' || gen.shape === 'christmas') {
+                    drawConiferOrChristmasTree(treeCtx, cx, h - 4, maxTreeHeight, g, gen, timeSec, gen.shape === 'christmas');
+                } else if (gen.shape === 'bamboo') {
+                    drawBambooGrove(treeCtx, cx, h - 4, maxTreeHeight, g, gen, timeSec);
+                } else {
+                    const rootProgress = smoothstep(g / 0.35);
+                    if (rootProgress > 0.01) {
+                        drawRoots(treeCtx, cx, h - 2, rootProgress, gen);
                     }
 
-                    // Child branches activate smoothly without ever popping!
-                    const nextDepth = depth + 1;
-                    if (nextDepth <= maxDepth) {
-                        const activationStart = 0.035 + depth * 0.085;
-                        const activationWindow = 0.16;
-                        const childGrowth = smoothstep((g - activationStart) / activationWindow);
+                    const heightFactor = Math.pow(g, 0.78);
+                    const mainTrunkLen = (18 + heightFactor * (maxTreeHeight * 0.34)) * smoothstep(g / 0.025);
+                    const baseThickness = 1.6 + Math.pow(g, 0.85) * 24;
 
-                        if (childGrowth > 0.002) {
-                            const spread = gen.spreadBase + (gene.angL - 0.5) * gen.spreadVariance;
-                            const spreadR = gen.spreadBase + (gene.angR - 0.5) * gen.spreadVariance;
-                            const decayL = gen.lengthDecay + (gene.lenL - 0.5) * 0.08;
-                            const decayR = gen.lengthDecay + (gene.lenR - 0.5) * 0.08;
+                    let geneCursor = 0;
 
-                            drawBranch(
-                                endX, endY,
-                                len * decayL,
-                                finalAngle - spread + gen.asymmetry,
-                                nextDepth, maxDepth,
-                                thickness * 0.68,
-                                childGrowth
-                            );
-                            drawBranch(
-                                endX, endY,
-                                len * decayR,
-                                finalAngle + spreadR + gen.asymmetry,
-                                nextDepth, maxDepth,
-                                thickness * 0.68,
-                                childGrowth
-                            );
+                    function drawBranch(x, y, len, angle, depth, maxDepth, thickness, levelGrowth) {
+                        if (levelGrowth <= 0.002 || len < 0.8 || thickness < 0.25) return;
+
+                        const actualLen = len * levelGrowth;
+                        const actualThick = Math.max(0.4, thickness * (0.25 + 0.75 * levelGrowth));
+
+                        const gene = gen.branchGenes[geneCursor++ % gen.branchGenes.length];
+                        const windSway = Math.sin(timeSec * 1.15 + gene.phase + depth * 0.7) * (0.008 + depth * 0.006) * smoothstep(g / 0.15);
+                        const finalAngle = angle + windSway;
+
+                        const ctrlAngle = finalAngle + gene.curve * 0.24;
+                        const ctrlX = x + Math.sin(ctrlAngle) * (actualLen * 0.52);
+                        const ctrlY = y - Math.cos(ctrlAngle) * (actualLen * 0.52);
+                        const endX = x + Math.sin(finalAngle) * actualLen;
+                        const endY = y - Math.cos(finalAngle) * actualLen;
+
+                        const woodMaturity = smoothstep((g - 0.03 - depth * 0.02) / 0.22);
+                        const sproutGreen = '#55b85c';
+                        const woodColor = depth <= 1 ? gen.bark.trunk : (depth <= 3 ? gen.bark.mid : gen.bark.light);
+                        treeCtx.strokeStyle = lerpColor(sproutGreen, woodColor, woodMaturity);
+                        treeCtx.lineWidth = actualThick;
+                        treeCtx.lineCap = 'round';
+
+                        treeCtx.beginPath();
+                        treeCtx.moveTo(x, y);
+                        treeCtx.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
+                        treeCtx.stroke();
+
+                        // Silver birch bark markings
+                        if (gen.shape === 'birch' && depth <= 2 && woodMaturity > 0.45 && actualLen > 14) {
+                            treeCtx.save();
+                            treeCtx.strokeStyle = 'rgba(38, 50, 56, 0.55)';
+                            treeCtx.lineWidth = Math.max(1, actualThick * 0.14);
+                            for (let m = 1; m <= 3; m++) {
+                                const t = m / 4;
+                                const mx = x + (endX - x) * t;
+                                const my = y + (endY - y) * t;
+                                treeCtx.beginPath();
+                                treeCtx.moveTo(mx - actualThick * 0.32, my);
+                                treeCtx.lineTo(mx + actualThick * 0.25, my + 1);
+                                treeCtx.stroke();
+                            }
+                            treeCtx.restore();
                         }
-                    }
 
-                    // Leaves unfurl smoothly on outer twigs (depth >= 2)
-                    if (depth >= 2) {
-                        const leafStart = 0.12 + (depth - 2) * 0.075;
-                        const leafGrow = smoothstep((g - leafStart) / 0.18) * levelGrowth;
-                        if (leafGrow > 0.02) {
-                            const baseLeafR = (6 + depth * 1.1) * gen.leafSizeFactor * leafGrow;
-                            const clusterCount = depth >= 4 ? 3 : 2;
-                            for (let k = 0; k < clusterCount; k++) {
-                                const angOffset = (k - (clusterCount - 1) / 2) * 0.65 + Math.sin(timeSec * 1.8 + gene.phase + k) * 0.08;
-                                const leafColor = k === 0 ? gen.foliage.deep : (k === 1 ? gen.foliage.mid : gen.foliage.bright);
-                                drawSingleLeaf(
-                                    treeCtx,
-                                    endX,
-                                    endY,
-                                    finalAngle + angOffset,
-                                    baseLeafR * 1.35,
-                                    baseLeafR * 0.72,
-                                    leafColor,
-                                    gen.foliage.bright
+                        if (depth === 0) {
+                            const cotyGrow = smoothstep((g - 0.015) / 0.045) * (1 - smoothstep((g - 0.16) / 0.08));
+                            if (cotyGrow > 0.01) {
+                                const cotyY = y - actualLen * 0.78;
+                                drawSingleLeaf(treeCtx, cx - 2, cotyY, -0.85, 11 * cotyGrow, 5.5 * cotyGrow, '#66bb6a', '#a5d6a7');
+                                drawSingleLeaf(treeCtx, cx + 2, cotyY, 0.85, 11 * cotyGrow, 5.5 * cotyGrow, '#66bb6a', '#a5d6a7');
+                            }
+                        }
+
+                        const nextDepth = depth + 1;
+                        if (nextDepth <= maxDepth) {
+                            const activationStart = 0.035 + depth * 0.085;
+                            const activationWindow = 0.16;
+                            const childGrowth = smoothstep((g - activationStart) / activationWindow);
+
+                            if (childGrowth > 0.002) {
+                                const spread = gen.spreadBase + (gene.angL - 0.5) * gen.spreadVariance;
+                                const spreadR = gen.spreadBase + (gene.angR - 0.5) * gen.spreadVariance;
+                                const decayL = gen.lengthDecay + (gene.lenL - 0.5) * 0.08;
+                                const decayR = gen.lengthDecay + (gene.lenR - 0.5) * 0.08;
+
+                                drawBranch(
+                                    endX, endY,
+                                    len * decayL,
+                                    finalAngle - spread + gen.asymmetry,
+                                    nextDepth, maxDepth,
+                                    thickness * 0.68,
+                                    childGrowth
+                                );
+                                drawBranch(
+                                    endX, endY,
+                                    len * decayR,
+                                    finalAngle + spreadR + gen.asymmetry,
+                                    nextDepth, maxDepth,
+                                    thickness * 0.68,
+                                    childGrowth
                                 );
                             }
+                        }
 
-                            // Unique blossoms / glowing fruits appear gradually once tree matures past 55%
-                            if (gen.hasBlossoms && gene.blossom && depth >= 4) {
-                                const bloomGrow = smoothstep((g - 0.55) / 0.28) * leafGrow;
-                                if (bloomGrow > 0.02) {
-                                    treeCtx.save();
+                        if (depth >= 2) {
+                            const leafStart = 0.12 + (depth - 2) * 0.075;
+                            const leafGrow = smoothstep((g - leafStart) / 0.18) * levelGrowth;
+                            if (leafGrow > 0.02) {
+                                const baseLeafR = (6 + depth * 1.1) * gen.leafSizeFactor * leafGrow;
+                                const clusterCount = depth >= 4 ? 3 : 2;
+                                for (let k = 0; k < clusterCount; k++) {
+                                    const angOffset = (k - (clusterCount - 1) / 2) * 0.65 + Math.sin(timeSec * 1.8 + gene.phase + k) * 0.08;
+                                    const leafColor = k === 0 ? gen.foliage.deep : (k === 1 ? gen.foliage.mid : gen.foliage.bright);
+                                    drawSingleLeaf(
+                                        treeCtx,
+                                        endX,
+                                        endY,
+                                        finalAngle + angOffset,
+                                        baseLeafR * 1.35,
+                                        baseLeafR * 0.72,
+                                        leafColor,
+                                        gen.foliage.bright
+                                    );
+                                }
+
+                                // Weeping willow drooping vine fronds
+                                if (gen.shape === 'weeping' && depth >= 4) {
+                                    const droopLen = (24 + (gene.lenL * 24)) * leafGrow;
+                                    const droopSway = Math.sin(timeSec * 1.4 + gene.phase) * 5 * leafGrow;
+                                    treeCtx.strokeStyle = gen.foliage.bright;
+                                    treeCtx.lineWidth = 1.35;
                                     treeCtx.beginPath();
-                                    treeCtx.arc(endX, endY, 3.4 * bloomGrow, 0, Math.PI * 2);
-                                    treeCtx.fillStyle = gen.foliage.blossom;
-                                    treeCtx.shadowColor = gen.foliage.blossom;
-                                    treeCtx.shadowBlur = 8 * bloomGrow;
-                                    treeCtx.fill();
-                                    treeCtx.restore();
+                                    treeCtx.moveTo(endX, endY);
+                                    treeCtx.quadraticCurveTo(endX + droopSway * 0.5, endY + droopLen * 0.5, endX + droopSway, endY + droopLen);
+                                    treeCtx.stroke();
+                                }
+
+                                // Blossoms / glowing fruits
+                                if (gen.hasBlossoms && gene.blossom && depth >= 4) {
+                                    const bloomGrow = smoothstep((g - 0.52) / 0.28) * leafGrow;
+                                    if (bloomGrow > 0.02) {
+                                        treeCtx.save();
+                                        treeCtx.beginPath();
+                                        treeCtx.arc(endX, endY, 3.6 * bloomGrow, 0, Math.PI * 2);
+                                        treeCtx.fillStyle = gen.foliage.blossom;
+                                        treeCtx.shadowColor = gen.foliage.blossom;
+                                        treeCtx.shadowBlur = 9 * bloomGrow;
+                                        treeCtx.fill();
+                                        treeCtx.restore();
+                                    }
                                 }
                             }
                         }
                     }
-                }
 
-                const startGrowth = smoothstep(g / 0.03);
-                drawBranch(cx, h - 4, mainTrunkLen, gen.trunkLean, 0, 7, baseThickness, startGrowth);
+                    const startGrowth = smoothstep(g / 0.03);
+                    drawBranch(cx, h - 4, mainTrunkLen, gen.trunkLean, 0, 7, baseThickness, startGrowth);
+                }
             }
 
-            // Render falling water droplets when watered
+            // Falling water droplets
             for (let i = waterDroplets.length - 1; i >= 0; i--) {
                 const d = waterDroplets[i];
                 d.x += d.vx;
@@ -3356,7 +4734,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 treeCtx.fillRect(d.x, d.y, d.size, d.size * 1.6);
             }
 
-            // Render planting sparkles
+            // Planting sparkles
             for (let i = sparkleParticles.length - 1; i >= 0; i--) {
                 const s = sparkleParticles[i];
                 s.x += s.vx;
@@ -3378,7 +4756,6 @@ document.addEventListener("DOMContentLoaded", function() {
         ctx.save();
         ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
         ctx.translate(x, y);
-        // Teardrop seed shape
         ctx.beginPath();
         ctx.moveTo(0, -9);
         ctx.bezierCurveTo(6, -3, 6, 5, 0, 7);
@@ -3389,7 +4766,6 @@ document.addEventListener("DOMContentLoaded", function() {
         ctx.lineWidth = 1.2;
         ctx.stroke();
 
-        // Warm highlight
         ctx.beginPath();
         ctx.ellipse(-1.8, -1, 1.3, 3.2, -0.2, 0, Math.PI * 2);
         ctx.fillStyle = '#ffe0a3';
@@ -3430,7 +4806,6 @@ document.addEventListener("DOMContentLoaded", function() {
         ctx.fillStyle = fillMain;
         ctx.fill();
 
-        // Central leaf vein
         if (length > 5) {
             ctx.strokeStyle = fillHighlight;
             ctx.lineWidth = 0.6;
@@ -3445,17 +4820,18 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // Periodic save, UI timer refresh, account code switch listener & music button anchor
     setInterval(() => {
-        // Detect if player logged into / switched their 20-character code
         const latestCode = getActivePlayerCode();
         if (latestCode !== currentCode) {
             currentCode = latestCode;
-            treeGenetics = buildTreeGenetics(currentCode);
             treeState = loadLocalState(currentCode);
             displayGrowth = treeState.growth;
+            ensureTreeGeneticsSynced();
             syncTreeFromFirebase(currentCode);
         }
 
-        if (treeState.planted && !document.hidden) {
+        mergeFreshLocalState();
+        const grewThisSecond = creditActiveTreeGrowth();
+        if (treeState.planted && (grewThisSecond || isUserActivelyInPlixo())) {
             saveState(true);
         }
         refreshMenuUI();
@@ -3467,29 +4843,28 @@ document.addEventListener("DOMContentLoaded", function() {
             const latestCode = getActivePlayerCode();
             if (latestCode !== currentCode) {
                 currentCode = latestCode;
-                treeGenetics = buildTreeGenetics(currentCode);
                 treeState = loadLocalState(currentCode);
                 displayGrowth = treeState.growth;
+                ensureTreeGeneticsSynced();
                 syncTreeFromFirebase(currentCode);
-                refreshMenuUI();
+                refreshMenuUI(true);
             }
         } else if (e.key === storageKeyFor(currentCode) && e.newValue) {
             try {
-                const updated = normalizeState(JSON.parse(e.newValue));
-                if (updated.growth > treeState.growth) treeState.growth = updated.growth;
-                if (updated.planted) treeState.planted = true;
-                if (updated.lastWatered > treeState.lastWatered) treeState.lastWatered = updated.lastWatered;
-                refreshMenuUI();
+                const updated = normalizeState(JSON.parse(e.newValue), currentCode);
+                treeState = mergeTreeStates(treeState, updated, currentCode);
+                ensureTreeGeneticsSynced();
+                refreshMenuUI(true);
             } catch (_) {}
         }
     });
 
+    window.refreshTreeTranslations = () => refreshMenuUI(true);
     const langSelect = document.getElementById('lang-select');
     if (langSelect) {
-        langSelect.addEventListener('change', () => setTimeout(refreshMenuUI, 10));
+        langSelect.addEventListener('change', () => refreshMenuUI(true));
     }
 
-    // Initial bootstrap
     window.addEventListener('load', () => {
         positionBucketOnMusicButton();
         setTimeout(positionBucketOnMusicButton, 350);
@@ -3497,14 +4872,26 @@ document.addEventListener("DOMContentLoaded", function() {
         if (currentCode) {
             syncTreeFromFirebase(currentCode);
         }
-        refreshMenuUI();
+        refreshMenuUI(true);
     });
 
-    refreshMenuUI();
+    refreshMenuUI(true);
     requestAnimationFrame(renderTreeFrame);
 })();
 </script>
 
 <script src="plixo-music.js" data-page="home"></script>
+<script>
+(function() {
+    if (typeof window.applyTranslations === 'function') {
+        window.applyTranslations();
+        window.addEventListener('load', () => {
+            window.applyTranslations();
+            setTimeout(window.applyTranslations, 250);
+            setTimeout(window.applyTranslations, 1000);
+        });
+    }
+})();
+</script>
 </body>
 </html>
