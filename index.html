@@ -1453,7 +1453,7 @@
         <div id="seed-dropdown" role="dialog" data-i18n-aria="seedMenuAria" aria-label="Tree menu">
             <div class="seed-menu-header">
                 <div class="seed-menu-title" id="seed-menu-title">// ONGEPLANT ZAADJE</div>
-                <span class="seed-code-badge" id="seed-code-badge">GAST</span>
+                <span class="seed-code-badge" id="seed-code-badge">GEKOPPELD</span>
             </div>
 
             <div id="seed-species-pill" class="seed-species-pill" style="display: none;">🌿 Soort: Oude Eik</div>
@@ -3169,8 +3169,9 @@ document.addEventListener("DOMContentLoaded", function() {
             toastWatered: '💧 Water gegeven! Je unieke boom neemt het water langzaam op en groeit verder.',
             toastCooldown: '⏳ Je boom heeft al water gehad! Probeer het over {m} min opnieuw.',
             guestBadge: 'GEEN CODE',
-            codeBadgeTitle: '20-cijferige code: ',
-            guestBadgeTitle: 'Log in bij Leaderboard om je boom aan je 20-cijferige code te koppelen',
+            accountLinkedBadge: 'GEKOPPELD',
+            accountLinkedTitle: 'Je Tree is gekoppeld aan je account',
+            guestBadgeTitle: 'Log in bij Leaderboard om je boom aan je account te koppelen',
             completeTitle: '🎉 BOOM VOLGROEID (100%)!',
             completeSub: 'Je boom staat in je verzameling! Start een nieuwe boomsoort of plaats je bomen als miniatuur op de 6 menuvakjes.',
             startNewTreeBtn: '🌱 START NIEUWE BOOM (ANDERE SOORT)',
@@ -3215,8 +3216,9 @@ document.addEventListener("DOMContentLoaded", function() {
             toastWatered: '💧 Watered! Your unique tree is slowly absorbing the water and growing.',
             toastCooldown: '⏳ Already watered! Try again in {m} min.',
             guestBadge: 'NO CODE',
-            codeBadgeTitle: '20-character code: ',
-            guestBadgeTitle: 'Log in at Leaderboard to link your tree to your 20-character code',
+            accountLinkedBadge: 'LINKED',
+            accountLinkedTitle: 'Your tree is linked to your account',
+            guestBadgeTitle: 'Log in at Leaderboard to link your tree to your account',
             completeTitle: '🎉 TREE FULL-GROWN (100%)!',
             completeSub: 'Added to your collection! Start a new tree species or place miniature trees on the 6 menu tabs.',
             startNewTreeBtn: '🌱 START NEW TREE (NEW SPECIES)',
@@ -3261,8 +3263,9 @@ document.addEventListener("DOMContentLoaded", function() {
             toastWatered: '💧 Arrosé ! Ton arbre unique absorbe doucement l’eau et continue de pousser.',
             toastCooldown: '⏳ Déjà arrosé ! Réessaie dans {m} min.',
             guestBadge: 'SANS CODE',
-            codeBadgeTitle: 'Code à 20 caractères : ',
-            guestBadgeTitle: 'Connecte-toi dans Classement pour lier ton arbre à ton code à 20 caractères',
+            accountLinkedBadge: 'LIÉ',
+            accountLinkedTitle: 'Ton arbre est lié à ton compte',
+            guestBadgeTitle: 'Connecte-toi dans Classement pour lier ton arbre à ton compte',
             completeTitle: '🎉 ARBRE MATURE (100%) !',
             completeSub: 'Ajouté à ta collection ! Lance une nouvelle espèce ou place tes arbres en miniature sur les 6 onglets du menu.',
             startNewTreeBtn: '🌱 NOUVEL ARBRE (AUTRE ESPÈCE)',
@@ -4538,8 +4541,9 @@ document.addEventListener("DOMContentLoaded", function() {
         }
 
         if (currentCode) {
-            codeBadge.textContent = currentCode.slice(0, 4) + '…' + currentCode.slice(-4);
-            codeBadge.title = tt('codeBadgeTitle') + currentCode;
+            // Show only a generic linked status. Never expose code fragments or the full code in a tooltip.
+            codeBadge.textContent = tt('accountLinkedBadge');
+            codeBadge.title = tt('accountLinkedTitle');
         } else {
             codeBadge.textContent = tt('guestBadge');
             codeBadge.title = tt('guestBadgeTitle');

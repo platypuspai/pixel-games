@@ -94,6 +94,8 @@
         .account-code { font-size: 0.85rem; font-weight: 700; color: var(--accent-blue); letter-spacing: 0.15em; flex: 1; word-break: break-all; }
         .account-btn { font-family: 'Press Start 2P', monospace; font-size: 0.38rem; padding: 8px 14px; background: transparent; color: var(--text-muted); border: 1px solid var(--border); cursor: pointer; letter-spacing: 0.08em; transition: all 0.15s; white-space: nowrap; }
         .account-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .account-eye-btn { display:inline-flex; align-items:center; justify-content:center; min-width:38px; padding:7px 9px; }
+        .account-eye-btn svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; display:block; }
         .profile-overlay{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}
         .profile-overlay.hidden{display:none}
         .public-profile{position:relative;width:min(520px,100%);max-height:85vh;overflow:auto;background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent-cyan);padding:28px}
@@ -221,7 +223,11 @@
 
     <div class="account-section">
         <span class="account-label" data-i18n="accountCodeLabel">// ACCOUNT CODE</span>
-        <span class="account-code" id="account-code">—</span>
+        <span class="account-code" id="account-code" aria-live="polite">••••••••••••••••••••</span>
+        <button class="account-btn account-eye-btn" id="account-code-toggle" type="button" onclick="toggleAccountCodeVisibility()" aria-label="Show account code" title="Show account code" aria-pressed="false">
+            <svg id="account-code-eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="account-code-eye-closed" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>
+        </button>
         <button class="account-btn" onclick="copyCode()" data-i18n="copyBtn">COPY</button>
         <button class="account-btn" onclick="showImportModal()" data-i18n="importBtnLabel">IMPORT ON OTHER DEVICE</button>
     </div>
@@ -342,6 +348,9 @@ const translations = {
         playerLabel: "// SPELER",
         changeName: "NAAM WIJZIGEN",
         accountCodeLabel: "// ACCOUNTCODE",
+        showCode: "Toon accountcode",
+        hideCode: "Verberg accountcode",
+        codeHidden: "Accountcode verborgen",
         copyBtn: "KOPIËREN",
         importBtnLabel: "IMPORTEREN OP ANDER APPARAAT",
         importTitle: "// ACCOUNT IMPORTEREN",
@@ -378,6 +387,9 @@ const translations = {
         playerLabel: "// PLAYER",
         changeName: "CHANGE NAME",
         accountCodeLabel: "// ACCOUNT CODE",
+        showCode: "Show account code",
+        hideCode: "Hide account code",
+        codeHidden: "Account code hidden",
         copyBtn: "COPY",
         importBtnLabel: "IMPORT ON OTHER DEVICE",
         importTitle: "// IMPORT ACCOUNT",
@@ -414,6 +426,9 @@ const translations = {
         playerLabel: "// JOUEUR",
         changeName: "CHANGER DE NOM",
         accountCodeLabel: "// CODE DE COMPTE",
+        showCode: "Afficher le code du compte",
+        hideCode: "Masquer le code du compte",
+        codeHidden: "Code du compte masqué",
         copyBtn: "COPIER",
         importBtnLabel: "IMPORTER SUR UN AUTRE APPAREIL",
         importTitle: "// IMPORTER LE COMPTE",
@@ -463,6 +478,7 @@ function applyTranslations() {
     });
     const nameInp = document.getElementById('name-input');
     if (nameInp) nameInp.placeholder = tr('namePlaceholder');
+    refreshAccountCodeControls();
 }
 document.addEventListener('DOMContentLoaded', applyTranslations);
 
@@ -496,14 +512,40 @@ function getOrCreateCode() {
     return code;
 }
 const MY_ACCOUNT_CODE = getOrCreateCode();
-document.getElementById('account-code').textContent = MY_ACCOUNT_CODE;
+let accountCodeVisible = false;
+
+function refreshAccountCodeControls() {
+    const codeEl = document.getElementById('account-code');
+    const toggle = document.getElementById('account-code-toggle');
+    if (!codeEl || !toggle) return;
+
+    codeEl.textContent = accountCodeVisible ? MY_ACCOUNT_CODE : '••••••••••••••••••••';
+    codeEl.setAttribute('aria-label', accountCodeVisible ? MY_ACCOUNT_CODE : tr('codeHidden'));
+
+    const actionLabel = accountCodeVisible ? tr('hideCode') : tr('showCode');
+    toggle.setAttribute('aria-label', actionLabel);
+    toggle.title = actionLabel;
+    toggle.setAttribute('aria-pressed', accountCodeVisible ? 'true' : 'false');
+
+    const eyeOpen = document.getElementById('account-code-eye-open');
+    const eyeClosed = document.getElementById('account-code-eye-closed');
+    if (eyeOpen) eyeOpen.style.display = accountCodeVisible ? 'none' : 'block';
+    if (eyeClosed) eyeClosed.style.display = accountCodeVisible ? 'block' : 'none';
+}
+
+function toggleAccountCodeVisibility() {
+    accountCodeVisible = !accountCodeVisible;
+    refreshAccountCodeControls();
+}
+
+refreshAccountCodeControls();
 
 function copyCode() {
     navigator.clipboard.writeText(MY_ACCOUNT_CODE).then(() => {
         const el = document.getElementById('account-code');
         el.style.color = 'var(--accent-green)';
         el.textContent = tr('copied');
-        setTimeout(() => { el.style.color = ''; el.textContent = MY_ACCOUNT_CODE; }, 1500);
+        setTimeout(() => { el.style.color = ''; refreshAccountCodeControls(); }, 1500);
     }).catch(() => { prompt('Copy your account code:', MY_ACCOUNT_CODE); });
 }
 
@@ -615,7 +657,6 @@ async function importAccount() {
 
         document.getElementById('import-modal').classList.add('hidden');
         document.getElementById('bar-name').textContent = cleanName;
-        document.getElementById('account-code').textContent = code;
         location.reload(); 
     } catch(e) { errEl.textContent = tr('connError'); console.error(e); }
     btn.textContent = tr('importBtn'); btn.disabled = false;
