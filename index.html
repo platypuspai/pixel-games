@@ -465,6 +465,9 @@
         .btn-ext:hover { background: rgba(68,136,255,0.12); }
         .btn-app { background: transparent; color: var(--accent-orange); border-color: var(--accent-orange); }
         .btn-app:hover { background: rgba(255,136,68,0.12); }
+        .btn-3d { background: rgba(0,229,255,0.07); color: var(--accent-cyan); border-color: var(--accent-cyan); }
+        .btn-3d:hover { background: rgba(0,229,255,0.16); box-shadow: 0 0 12px rgba(0,229,255,0.18); }
+        .btn-3d-icon { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
 
         .card-corner { position: absolute; width: 8px; height: 8px; background: var(--card-accent, var(--accent-green)); opacity: 0.5; }
         .card-corner.tl { top: 0; left: 0; }
@@ -1722,6 +1725,7 @@
             <p class="card-desc" data-i18n="descDod">Dodges everything coming at you. Reflexes tested to the limit!</p>
             <div class="card-actions">
              <a class="btn btn-play" href="dodging-arena-play.html" style="background:#ff44aa;" data-i18n="btnPlay">▶ PLAY</a>
+             <a class="btn btn-3d" href="dodging%20arena%203D.html" aria-label="Play Dodging Arena 3D"><svg class="btn-3d-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 21 7.4v9.2l-9 4.6-9-4.6V7.4l9-4.6Z"/><path d="m3.4 7.6 8.6 4.5 8.6-4.5M12 12.1v8.7M7.5 5.1l9 4.7"/></svg> 3D VERSION</a>
             </div>
         </div>
     </div>
